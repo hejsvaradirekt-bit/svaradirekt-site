@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallastäd AB – Städfirma i Halmstad sedan 2011</title>
+<meta name="description" content="Hallastäd AB städar hem, flyttar, trapphus, kontor, restauranger och byggen i Halmstad och hela Halland. 5,0 av 5 på Reco.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* Färger: Hallastäds turkosa logga, vitt + såpbubblor, orange från deras städmaskin */
+:root{
+  --teal:#0f5c63; --teal-2:#16767e; --teal-deep:#0a3f45; --aqua:#dff4f2; --aqua-2:#bfe8e4;
+  --foam:#f7fbfb; --ink:#10282b; --muted:#557074; --orange:#ec5b2d; --orange-2:#ff7a4d; --line:#d5e7e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--foam);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.o{font-family:'Outfit',sans-serif;line-height:1.02;letter-spacing:-.025em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;font-family:'Outfit';font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .2s}
+.pill.or{background:var(--orange);color:#fff;box-shadow:0 10px 24px -10px rgba(236,91,45,.8)}
+.pill.or:hover{background:var(--orange-2);transform:translateY(-2px)}
+.pill.ln{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px var(--aqua-2)}
+.pill.ln:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.tag{display:inline-block;font-family:'Outfit';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2);background:var(--aqua);padding:6px 12px;border-radius:999px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,251,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scr{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:'Outfit';font-weight:700;font-size:21px;color:var(--teal)}
+.logo i{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;box-shadow:inset 0 0 0 3px var(--teal),inset 0 0 0 5px #fff}
+.logo small{display:block;font-family:'Figtree';font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
+nav{display:flex;gap:26px;align-items:center;font-family:'Outfit';font-weight:500;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--teal-2)}
+nav .pill{padding:11px 18px;font-size:14.5px}
+@media(max-width:880px){nav a:not(.pill){display:none}}
+
+/* bubbles */
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubbles span{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 12%,rgba(255,255,255,.15) 30%,rgba(22,118,126,.08) 62%,rgba(22,118,126,.22) 100%);box-shadow:inset 0 0 0 1px rgba(22,118,126,.18);animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx,20px),-115vh)}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 90px;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.2vw,86px);font-weight:800;color:var(--teal-deep);margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--orange);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.16em;border-radius:99px;background:var(--aqua-2);z-index:-1}
+.hero .lead{font-size:18.5px;color:var(--muted);max-width:480px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px}
+.tabs button{font-family:'Outfit';font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.tabs button:hover{border-color:var(--teal-2)}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tabtxt{min-height:52px;color:var(--ink);font-size:16px;max-width:480px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stage{position:relative;aspect-ratio:4/4.6;border-radius:44px 44px 44px 160px;overflow:hidden;background:var(--aqua);box-shadow:0 40px 80px -40px rgba(10,63,69,.55)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 1.2s}
+.stage img.on{opacity:1;transform:none}
+.stage .cap{position:absolute;right:18px;bottom:18px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-family:'Outfit';font-weight:600;font-size:14px;color:var(--teal-deep)}
+.sticker{position:absolute;right:-14px;top:28px;width:142px;height:142px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;text-align:center;font-family:'Outfit';transform:rotate(8deg);box-shadow:0 18px 30px -14px rgba(236,91,45,.9);z-index:2}
+.sticker b{display:block;font-size:44px;font-weight:800;line-height:1}
+.sticker span{font-size:13px;font-weight:600;line-height:1.2}
+.stagebox{position:relative}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:34px}.sticker{right:6px;top:-20px;width:112px;height:112px}.sticker b{font-size:34px}.stage{aspect-ratio:4/3.6}}
+
+/* stats */
+.stats{background:var(--teal);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:34px;padding-bottom:34px}
+.stats b{display:block;font-family:'Outfit';font-weight:800;font-size:clamp(34px,4vw,50px);line-height:1}
+.stats span{color:var(--aqua-2);font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr}}
+
+section{padding:100px 0}
+.h2{font-size:clamp(38px,5vw,64px);font-weight:800;color:var(--teal-deep);margin-top:14px}
+.sub{color:var(--muted);font-size:18px;max-width:600px;margin-top:14px}
+
+/* checklist */
+.check-sec{background:#fff}
+.cl{display:grid;grid-template-columns:300px 1fr;gap:40px;margin-top:50px;align-items:start}
+.ring{position:sticky;top:110px;background:var(--aqua);border-radius:32px;padding:30px;text-align:center}
+.ring svg{width:180px;height:180px;transform:rotate(-90deg)}
+.ring .num{font-family:'Outfit';font-weight:800;font-size:48px;color:var(--teal-deep);margin-top:-122px;height:122px}
+.ring p{color:var(--muted);font-size:15px;margin-top:8px}
+.ring .done{display:none;margin-top:14px}
+.ring.all .done{display:block}
+.ring.all{background:var(--teal);color:#fff}.ring.all .num{color:#fff}.ring.all p{color:var(--aqua-2)}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.rooms button{font-family:'Outfit';font-weight:600;font-size:15px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;display:flex;gap:8px;align-items:center}
+.rooms button small{background:var(--aqua);color:var(--teal);border-radius:99px;padding:1px 8px;font-size:12.5px}
+.rooms button.on{border-color:var(--teal);background:var(--aqua)}
+.rooms button.full small{background:var(--teal);color:#fff}
+.items{list-style:none;display:grid;gap:10px}
+.items li{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:var(--foam);border:1.5px solid var(--line);cursor:pointer;user-select:none;transition:background .2s,border-color .2s}
+.items li:hover{border-color:var(--aqua-2)}
+.items .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--teal-2);display:grid;place-items:center;transition:.2s}
+.items .box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s}
+.items li.ok{background:var(--aqua);border-color:var(--aqua-2)}
+.items li.ok .box{background:var(--teal);border-color:var(--teal)}
+.items li.ok .box svg{stroke-dashoffset:0}
+.items li.ok .t{text-decoration:line-through;text-decoration-color:var(--orange);text-decoration-thickness:2px;color:var(--muted)}
+.items li .sp{margin-left:auto;opacity:0;transform:scale(.4);transition:.3s;color:var(--orange);font-size:18px}
+.items li.ok .sp{opacity:1;transform:none}
+.cl-note{margin-top:16px;color:var(--muted);font-size:14px}
+@media(max-width:860px){.cl{grid-template-columns:1fr}.ring{position:relative;top:0;display:flex;gap:20px;align-items:center;text-align:left;padding:20px}.ring svg{width:110px;height:110px;flex:none}.ring .num{font-size:30px;margin:0;height:auto;position:absolute;left:20px;width:110px;text-align:center}.ring .txt{flex:1}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.s{position:relative;border-radius:26px;padding:26px;background:#fff;border:1.5px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.s:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(10,63,69,.45)}
+.s .ic{width:52px;height:52px;border-radius:16px;background:var(--aqua);display:grid;place-items:center;margin-bottom:18px}
+.s .ic svg{width:28px;height:28px;stroke:var(--teal);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s h3{font-size:24px;font-weight:700;margin-bottom:6px}
+.s p{color:var(--muted);font-size:15.5px}
+.s.big{grid-row:span 2;background:var(--teal);color:#fff;border:0;display:flex;flex-direction:column}
+.s.big p{color:var(--aqua-2)}
+.s.big .ic{background:rgba(255,255,255,.14)}.s.big .ic svg{stroke:#fff}
+.s.big img{margin-top:auto;border-radius:18px;width:100%;height:220px;object-fit:cover}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}.s.big{grid-row:auto;grid-column:1/-1}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* gallery */
+.gal-sec{background:var(--aqua)}
+.mason{columns:3 260px;column-gap:14px;margin-top:46px}
+.mason figure{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:22px;overflow:hidden;cursor:zoom-in}
+.mason img{width:100%;display:block;transition:transform .6s}
+.mason figure:hover img{transform:scale(1.04)}
+.mason figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:999px;padding:6px 12px;font-family:'Outfit';font-weight:600;font-size:13.5px;color:var(--teal-deep)}
+.src{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,40,43,.92);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:min(1000px,100%);max-height:86vh;border-radius:18px}
+.lb button{position:absolute;top:16px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+
+/* chat reviews */
+.chat{max-width:760px;margin:46px auto 0;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:82%;padding:16px 20px;border-radius:24px 24px 24px 6px;background:#fff;border:1.5px solid var(--line);font-size:16.5px}
+.msg .who{display:block;margin-top:8px;font-family:'Outfit';font-weight:600;font-size:13.5px;color:var(--teal-2)}
+.msg.r{align-self:flex-end;border-radius:24px 24px 6px 24px;background:var(--teal);color:#fff;border-color:var(--teal)}
+.msg.r .who{color:var(--aqua-2)}
+.js .msg{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s,transform .5s}
+.js .msg.in{opacity:1;transform:none}
+.typing{align-self:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:14px 18px;display:flex;gap:5px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--teal-2);animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.score{text-align:center;margin-top:30px;color:var(--muted)}
+.score b{font-family:'Outfit';color:var(--teal-deep);font-size:20px}
+
+/* contact */
+.contact{background:var(--teal-deep);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.contact .h2{color:#fff}
+.contact .sub{color:var(--aqua-2)}
+.form{background:#fff;color:var(--ink);border-radius:30px;padding:30px;display:grid;gap:18px}
+.form b{display:block;font-family:'Outfit';font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:'Outfit';font-weight:500;font-size:14.5px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.chips button.on{background:var(--aqua);border-color:var(--teal-2);color:var(--teal-deep);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form input,.form textarea{width:100%;min-width:0;font:inherit;font-size:15.5px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--foam)}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--teal-2)}
+.form .pill{justify-content:center}
+.form small{color:var(--muted);font-size:13px}
+.thanks{display:none;background:var(--aqua);border-radius:16px;padding:16px;color:var(--teal-deep)}
+.direct{margin-top:28px;display:grid;gap:10px}
+.direct a{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit';font-weight:600;font-size:18px}
+.direct a span{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+@media(max-width:900px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.form{padding:22px}}
+
+footer{background:var(--teal-deep);color:#8fb7b5;padding:26px 0 100px;font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(min-width:761px){footer{padding-bottom:26px}}
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;gap:8px;padding:8px;border-radius:999px;background:rgba(10,63,69,.95);transform:translateY(140%);transition:transform .35s}
+.mbar.show{transform:none}
+.mbar a{flex:1;padding:13px;border-radius:999px;text-align:center;font-family:'Outfit';font-weight:600;text-decoration:none;color:#fff}
+.mbar .q{background:var(--orange)}
+@media(max-width:760px){.mbar{display:flex}}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.bubbles span,.typing i{animation:none!important}.bubbles{display:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += ' js';</script>
+
+<header id="hdr"><div class="wrap bar">
+  <a href="#" class="logo"><i>H</i><span>Hallastäd<small>Städfirma i Halmstad sedan 2011</small></span></a>
+  <nav><a href="#tjanster">Tjänster</a><a href="#checklista">Flyttchecklista</a><a href="#jobb">Våra jobb</a><a href="#omdomen">Omdömen</a><a href="#offert" class="pill or">Få offert</a></nav>
+</div></header>
+
+<section class="hero" style="padding-top:56px">
+  <div class="bubbles" id="bub"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag rv">Halmstad · Hela Halland</span>
+      <h1 class="rv">Vi städar.<br>Du får <em>tid över.</em></h1>
+      <p class="lead rv">Hemstädning, flyttstädning, trapphus, kontor, restauranger och byggen. Noggrant och i tid, sedan 2011.</p>
+      <div class="tabs rv" id="tabs" role="tablist">
+        <button class="on" data-i="0">Hem</button><button data-i="1">Flytt</button><button data-i="2">Restaurang</button><button data-i="3">Storkök</button><button data-i="4">Bygg &amp; butik</button>
+      </div>
+      <p class="tabtxt rv" id="tabtxt">Återkommande hemstädning. Flera kunder har haft oss i många år.</p>
+      <div class="cta rv"><a href="#offert" class="pill or">Få en offert →</a><a href="#checklista" class="pill ln">Flyttchecklistan</a></div>
+    </div>
+    <div class="stagebox rv">
+      <div class="sticker"><div><b>5,0</b><span>av 5 på Reco<br>25 omdömen</span></div></div>
+      <div class="stage" id="stage">
+        <img class="on" src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU2MTQ4ODU2X0lJYUIzazJWX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Rent kök städat av Hallastäd">
+        <img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU1ODk5NjI0X0JUaHFZeGVWX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Ljust och städat rum med trägolv" loading="lazy">
+        <img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU2MjE2Nzg2X1JxbENMdUJDX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Restaurang städad av Hallastäd" loading="lazy">
+        <img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI4NzY1NTI1Nzc0Xzgyb2hhcmIyX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Storkök i rostfritt, städat" loading="lazy">
+        <img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI4NzY1NjcxODc0X0VZUnJFRHNiX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Butikslokal med blankt golv" loading="lazy">
+        <span class="cap" id="cap">Hemstädning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats"><div class="wrap">
+  <div><b>5,0</b><span>av 5 på Reco</span></div>
+  <div><b>25</b><span>omdömen från kunder</span></div>
+  <div><b>2011</b><span>har vi städat sedan</span></div>
+  <div><b>Halland</b><span>Halmstad med omnejd</span></div>
+</div></div>
+
+<section id="tjanster">
+  <div class="wrap">
+    <span class="tag rv">Tjänster</span>
+    <h2 class="h2 rv">Ett företag. Allt som ska bli rent.</h2>
+    <div class="svc">
+      <div class="s big rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h3>Hemstädning</h3><p>Varannan vecka, en gång i månaden eller när det passar dig. Samma noggranna jobb varje gång.</p><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU2MTQ4ODU2X0lJYUIzazJWX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Kök efter hemstädning" loading="lazy"></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10h4l2 3v4h-6"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Flyttstädning</h3><p>Lämna bostaden skinande ren till nästa person.</p></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></div><h3>Trappstädning</h3><p>Trapphus och entréer för föreningar och fastighetsägare.</p></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Kontorsstädning</h3><p>Rena arbetsplatser, kök och mötesrum.</p></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg></div><h3>Fönsterputs</h3><p>Klara fönster hemma och på företaget.</p></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><h3>Restaurang &amp; storkök</h3><p>Matsalar och kök i rostfritt, städade på djupet.</p></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 20h20M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></div><h3>Byggstädning</h3><p>Byggplatsen lämnas ren, snygg och välordnad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="check-sec" id="checklista">
+  <div class="wrap">
+    <span class="tag rv">Ska du flytta?</span>
+    <h2 class="h2 rv">Flyttstädning, bocka av.</h2>
+    <p class="sub rv">En checklista för flyttstädningen. Klicka i det som är klart, rum för rum. Eller låt oss ta allt.</p>
+    <div class="cl">
+      <div class="ring rv" id="ring">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#bfe8e4" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#ec5b2d" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .5s"/></svg>
+        <div class="num" id="pct">0 %</div>
+        <div class="txt"><p id="left">0 av 0 klart</p><div class="done"><p style="margin-bottom:10px">Snyggt! Eller nästa gång: låt oss göra det.</p><a href="#offert" class="pill or" style="padding:11px 18px;font-size:14.5px">Boka flyttstäd →</a></div></div>
+      </div>
+      <div>
+        <div class="rooms" id="rooms"></div>
+        <ul class="items" id="items"></ul>
+        <p class="cl-note">Tips: be hyresvärden eller köparen om deras egen lista, så att inget missas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gal-sec" id="jobb">
+  <div class="wrap">
+    <span class="tag rv" style="background:#fff">Våra jobb</span>
+    <h2 class="h2 rv">Rent på riktigt.</h2>
+    <div class="mason" id="mason">
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU1ODk5NjI0X0JUaHFZeGVWX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Ljus matsal" loading="lazy"><figcaption>Matsal</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU2MjE2Nzg2X1JxbENMdUJDX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Restaurang" loading="lazy"><figcaption>Restaurang</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU1OTMxNjY4XzhDWUFDQlBZX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Golvskurmaskin" loading="lazy"><figcaption>Våra maskiner</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI4NzY1NTI1Nzc0Xzgyb2hhcmIyX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Storkök" loading="lazy"><figcaption>Storkök</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI4NzY1NjcxODc0X0VZUnJFRHNiX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Butik" loading="lazy"><figcaption>Butik</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI2NzU2MTQ4ODU2X0lJYUIzazJWX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Kök" loading="lazy"><figcaption>Kök</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzI4NzYxMDgwOTgyX1BadkxQMHFPX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Entré med blankt golv" loading="lazy"><figcaption>Entré</figcaption></figure>
+      <figure class="rv"><img src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzYwNjE2MTQ0NjU2X3ZVVWxEZlByX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6OTYwLCJoZWlnaHQiOjk2MCwiZml0IjoiaW5zaWRlIn0sIndlYnAiOnsicXVhbGl0eSI6NzB9fX0=" alt="Utmärkelse till Hallastäd AB 2025" loading="lazy"><figcaption>Utmärkelse 2025</figcaption></figure>
+    </div>
+    <p class="src">Bilderna kommer från Hallastäds egna jobb, publicerade på Reco.</p>
+  </div>
+</section>
+<div class="lb" id="lb"><button type="button" aria-label="Stäng">✕</button><img alt=""></div>
+
+<section id="omdomen">
+  <div class="wrap">
+    <div style="text-align:center"><span class="tag rv">Omdömen</span><h2 class="h2 rv">Vad kunderna säger.</h2></div>
+    <div class="chat" id="chat">
+      <div class="msg">Jag har varit kund hos Hallastäd i många år och får min lägenhet städad två gånger i månaden. Jag är otroligt nöjd med deras fantastiska service!<span class="who">Kund på Reco</span></div>
+      <div class="msg r">Extra imponerade blev vi av hur noggrant de städade byggplatsen. Allt lämnades rent, snyggt och välordnat.<span class="who">Kund på Reco</span></div>
+      <div class="msg">Jag har använt mig av Hallastäd vid två flyttar. Väldigt flexibla och har varit klara i tid då jag fick hyresgäst som ville in tidigare.<span class="who">Anna</span></div>
+      <div class="msg r">Arbetat med Ali i över 10 år. Både via företag och hemstäd. Alltid punktliga och väl utfört arbete.<span class="who">Kund på Reco</span></div>
+      <div class="msg">Flyttstädet var mycket väl utfört. Vissa städuppgifter som inte ingick var också utförda.<span class="who">Kund på Reco</span></div>
+      <div class="msg r">Alltid rent och snyggt. Eftersom de varit hos oss i sex sju år är vi ju nöjda!<span class="who">Kund på Reco</span></div>
+      <div class="msg">De tre flyttkillarna kom i tid, trevliga killar, duktiga på att organisera, lugna och väldigt starka! 🌹<span class="who">Kund på Reco</span></div>
+      <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <p class="score rv"><b>5,0 av 5</b> från 25 omdömen på Reco</p>
+  </div>
+</section>
+
+<section class="contact" id="offert">
+  <div class="bubbles" id="bub2"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag" style="background:rgba(255,255,255,.12);color:#fff">Offert</span>
+      <h2 class="h2">Berätta vad som ska bli rent.</h2>
+      <p class="sub">Välj tjänst, fyll i dina uppgifter så hör vi av oss med en offert.</p>
+      <div class="direct">
+        <a href="tel:+46724055960"><span>☎</span>072-405 59 60</a>
+        <a href="mailto:cedra_stad@hotmail.com"><span>✉</span>cedra_stad@hotmail.com</a>
+        <a href="https://www.instagram.com/hallastad.ab" target="_blank" rel="noopener"><span>◎</span>@hallastad.ab</a>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div><b>Vad behöver du?</b><div class="chips" data-k="tjanst" data-multi="1"><button type="button" class="on">Hemstädning</button><button type="button">Flyttstädning</button><button type="button">Trappstädning</button><button type="button">Kontor</button><button type="button">Fönsterputs</button><button type="button">Restaurang/storkök</button><button type="button">Byggstädning</button></div></div>
+      <div><b>Hur ofta?</b><div class="chips" data-k="ofta"><button type="button" class="on">En gång</button><button type="button">Varannan vecka</button><button type="button">Varje vecka</button><button type="button">En gång i månaden</button></div></div>
+      <div class="two"><input name="namn" placeholder="Namn" autocomplete="name"><input name="tel" type="tel" placeholder="Telefon" autocomplete="tel"></div>
+      <input name="adr" placeholder="Ort eller adress (valfritt)">
+      <textarea name="info" rows="3" placeholder="Storlek, datum eller annat vi bör veta (valfritt)"></textarea>
+      <button class="pill or" type="submit">Skicka förfrågan →</button>
+      <small>Förfrågan öppnas i ditt mejlprogram med allt ifyllt.</small>
+      <div class="thanks" id="thanks">Tack! Ditt mejlprogram öppnades. Tryck skicka där, så hör vi av oss.</div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© Hallastäd AB · Kristina IV:s väg 20, Halmstad</span><span>Städning i Halmstad och Halland sedan 2011</span></div><div class="wrap" style="margin-top:10px;font-size:12px;opacity:.7">Design och kod © 2026 SvaraDirekt (svara-direkt.se). Förslag till Hallastäd AB – får inte kopieras eller användas utan avtal.</div></footer>
+<div class="mbar" id="mbar"><a href="tel:+46724055960">☎ Ring</a><a href="#offert" class="q">Få offert</a></div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* bubbles */
+  ['bub', 'bub2'].forEach(function(id){
+    var el = $(id); if (!el || reduce) return;
+    for (var i = 0; i < 14; i++){
+      var s = document.createElement('span'), z = 14 + Math.random() * 46;
+      s.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + z + 'px;height:' + z + 'px;animation-duration:' + (12 + Math.random() * 14) + 's;animation-delay:-' + (Math.random() * 20) + 's;--dx:' + ((Math.random() - .5) * 120) + 'px';
+      el.appendChild(s);
+    }
+  });
+
+  /* hero service tabs */
+  var txt = [
+    ['Hemstädning', 'Återkommande hemstädning. Flera kunder har haft oss i många år.'],
+    ['Flyttstädning', 'Flyttstäd som blir klart i tid, även när datumet flyttas fram.'],
+    ['Restaurang', 'Matsalar och restauranger, rena till nästa gäst.'],
+    ['Storkök', 'Storkök och rostfria ytor, städade på djupet.'],
+    ['Bygg & butik', 'Byggstädning, butiker och entréer med blanka golv.']
+  ];
+  var imgs = $('stage').querySelectorAll('img'), tabs = $('tabs').querySelectorAll('button'), cur = 0, auto = true;
+  function show(i){
+    cur = i;
+    tabs.forEach(function(b, n){ b.classList.toggle('on', n === i); });
+    imgs.forEach(function(im, n){ im.classList.toggle('on', n === i); });
+    $('cap').textContent = txt[i][0]; $('tabtxt').textContent = txt[i][1];
+  }
+  tabs.forEach(function(b, n){ b.addEventListener('click', function(){ auto = false; show(n); }); });
+  setInterval(function(){ if (auto && !document.hidden) show((cur + 1) % tabs.length); }, 4200);
+
+  /* checklist */
+  var data = {
+    'Kök': ['Rengör spis, ugn och plåtar', 'Dra fram och torka bakom spisen', 'Frosta av och tvätta kyl och frys', 'Torka skåp och lådor in- och utvändigt', 'Rengör fläkt och fettfilter', 'Diska ur diskmaskinen och filtret'],
+    'Badrum': ['Kalka av kakel, dusch och kranar', 'Rengör toalett, även bakom', 'Rensa och rengör golvbrunnen', 'Torka badrumsskåp och speglar', 'Tvätta ur tvättmaskinens fack'],
+    'Alla rum': ['Damma lister, dörrkarmar och element', 'Torka dörrar och handtag', 'Rengör eluttag och strömbrytare', 'Dammsug och våttorka golven', 'Torka garderober in- och utvändigt'],
+    'Fönster': ['Putsa fönster in- och utvändigt', 'Mellan glasen där det går', 'Torka karmar och fönsterbänkar', 'Rengör persienner']
+  };
+  var state = {}, room = 'Kök';
+  Object.keys(data).forEach(function(r){ state[r] = data[r].map(function(){ return false; }); });
+  function total(){ var a = 0, b = 0; Object.keys(state).forEach(function(r){ state[r].forEach(function(v){ b++; if (v) a++; }); }); return [a, b]; }
+  function renderRooms(){
+    $('rooms').innerHTML = Object.keys(data).map(function(r){
+      var a = state[r].filter(Boolean).length, b = state[r].length;
+      return '<button type="button" class="' + (r === room ? 'on ' : '') + (a === b ? 'full' : '') + '" data-r="' + r + '">' + r + '<small>' + a + '/' + b + '</small></button>';
+    }).join('');
+    $('rooms').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ room = b.dataset.r; render(); }); });
+  }
+  function renderItems(){
+    $('items').innerHTML = data[room].map(function(t, i){
+      return '<li class="' + (state[room][i] ? 'ok' : '') + '" data-i="' + i + '" role="checkbox" tabindex="0" aria-checked="' + state[room][i] + '"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span><span class="t">' + t + '</span><span class="sp">✦</span></li>';
+    }).join('');
+    $('items').querySelectorAll('li').forEach(function(li){
+      function tog(){ var i = +li.dataset.i; state[room][i] = !state[room][i]; li.classList.toggle('ok', state[room][i]); li.setAttribute('aria-checked', state[room][i]); renderRooms(); ring(); }
+      li.addEventListener('click', tog);
+      li.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); tog(); } });
+    });
+  }
+  function ring(){
+    var t = total(), p = Math.round(t[0] / t[1] * 100);
+    $('arc').setAttribute('stroke-dashoffset', 314.16 * (1 - t[0] / t[1]));
+    $('pct').textContent = p + ' %';
+    $('left').textContent = t[0] + ' av ' + t[1] + ' klart';
+    $('ring').classList.toggle('all', t[0] === t[1]);
+  }
+  function render(){ renderRooms(); renderItems(); ring(); }
+  render();
+
+  /* lightbox */
+  var lb = $('lb');
+  $('mason').querySelectorAll('figure').forEach(function(f){ f.addEventListener('click', function(){ lb.querySelector('img').src = f.querySelector('img').src; lb.classList.add('on'); }); });
+  lb.addEventListener('click', function(e){ if (e.target !== lb.querySelector('img')) lb.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('on'); });
+
+  /* form */
+  document.querySelectorAll('.chips').forEach(function(c){
+    c.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (c.dataset.multi){ b.classList.toggle('on'); if (!c.querySelector('.on')) b.classList.add('on'); }
+        else { c.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); }
+      });
+    });
+  });
+  var form = $('form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    [form.namn, form.tel].forEach(function(f){ var bad = !f.value.trim(); f.style.borderColor = bad ? '#ec5b2d' : ''; if (bad) ok = false; });
+    if (!ok) return;
+    function on(k){ return Array.prototype.map.call(form.querySelectorAll('[data-k="' + k + '"] .on'), function(b){ return b.textContent; }).join(', '); }
+    var body = 'Namn: ' + form.namn.value + '\nTelefon: ' + form.tel.value + '\nTjänst: ' + on('tjanst') + '\nHur ofta: ' + on('ofta') + '\nOrt/adress: ' + form.adr.value + '\nÖvrigt: ' + form.info.value;
+    location.href = 'mailto:cedra_stad@hotmail.com?subject=' + encodeURIComponent('Offertförfrågan: ' + on('tjanst')) + '&body=' + encodeURIComponent(body);
+    $('thanks').style.display = 'block';
+  });
+
+  /* reveal + chat */
+  var rv = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  rv.forEach(function(el, n){ el.style.transitionDelay = (n % 4) * 70 + 'ms'; });
+  var msgs = Array.prototype.slice.call(document.querySelectorAll('.msg')), chatOn = false;
+  function playChat(){
+    if (chatOn) return; chatOn = true;
+    msgs.forEach(function(m, i){ setTimeout(function(){ m.classList.add('in'); }, reduce ? 0 : 350 + i * 520); });
+  }
+  var hdr = $('hdr'), mbar = $('mbar'), q = false;
+  function frame(){
+    q = false; var h = window.innerHeight, y = window.scrollY || 0;
+    hdr.classList.toggle("scr", y > 10); mbar.classList.toggle('show', y > 500);
+    rv = rv.filter(function(el){ if (el.getBoundingClientRect().top < h * .92){ el.classList.add('in'); return false; } return true; });
+    if (!chatOn && $('chat').getBoundingClientRect().top < h * .8) playChat();
+  }
+  addEventListener('scroll', function(){ if (!q){ q = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame(); setTimeout(frame, 400);
+  if (window.innerHeight > 2000){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); playChat(); }
+})();
+</script>
+<!-- Rörelse: GSAP + Lenis + React Bits (samma som svaradirekt.netlify.app) -->
+<script>window.FX={"aurora":{"target":".hero","colors":["#bfe8e4","#16767e","#f7fbfb"],"light":true,"opacity":0.6,"height":620},"star":{"selector":".hero .pill.or","color":"#ffffff"},"mag":".pill","offset":80}</script>
+<script src="fx.js" defer></script>
+</body>
+</html>
