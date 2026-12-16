@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nedersta Bygg AB – Byggfirma i Tyresö | Från ritning till nyckel</title>
+<meta name="description" content="Nedersta Bygg AB i Tyresö. Renovering, ombyggnad, tillbyggnad och totalentreprenad för privatpersoner och företag. 4,9 av 5 i snittbetyg från 23 omdömen på Reco.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdf; --birch:#faf6ee; --pine:#e2b77c; --pine-d:#b9824a; --forest:#1f3a2e; --forest-2:#2d5241;
+  --ink:#1b211d; --muted:#5d6660; --blue:#2c5a8c; --blue-l:#9bb7d6; --line:rgba(27,33,29,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:"DM Mono",ui-monospace,monospace;letter-spacing:.04em}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.02em}
+.h2{font-size:clamp(34px,5vw,62px);font-weight:800}
+.eyebrow{font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--forest);transition:transform .15s,background .15s,color .15s;cursor:pointer;font-family:inherit;font-size:15px}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--forest);color:var(--birch)}
+.btn-ghost{background:transparent;color:var(--forest)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(243,236,223,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scr{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo svg{flex:none}
+.logo small{display:block;font-family:"DM Mono";font-weight:400;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.links{display:flex;gap:26px;font-weight:500}
+.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1}
+@media(max-width:860px){.links{display:none}}
+.logo span{white-space:nowrap}
+@media(max-width:760px){.nav>.btn{display:none}}
+@media(max-width:400px){.logo small{display:none}}
+
+/* hero */
+.hero{padding:46px 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6.6vw,92px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.08em;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 16px)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:480px;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:14px;color:var(--muted)}
+.trust b{font-family:"Bricolage Grotesque";font-size:30px;color:var(--ink);font-weight:800}
+.stars{color:#d9921f;letter-spacing:2px}
+
+/* blueprint board */
+.board{position:relative;background:var(--birch);border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 60px -38px rgba(31,58,46,.55);overflow:hidden}
+.board-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px dashed var(--line);font-size:11px;color:var(--muted)}
+.board-top .rec{display:flex;align-items:center;gap:8px}
+.board-top .rec i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+#house{display:block;width:100%;height:auto;background:
+  linear-gradient(var(--birch),var(--birch)) padding-box}
+#house .gridl{stroke:rgba(44,90,140,.10);stroke-width:1}
+#house .plan{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:7 6}
+#house .dim{stroke:var(--blue);stroke-width:1.2;fill:none}
+#house .dimt{font:500 12px "DM Mono",monospace;fill:var(--blue)}
+#house .stud{stroke:var(--pine);stroke-width:6;stroke-linecap:square;fill:none}
+#house .stud.d{stroke:var(--pine-d)}
+#house .skin{fill:url(#boards)}
+#house .roof{fill:var(--forest)}
+#house .win{fill:#35514a}
+#house .glow{fill:#ffd88a;opacity:0;transition:opacity .8s .2s}
+#house g.layer{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+#house .frame,#house .clad,#house .done{opacity:0}
+#house .frame{transform:translateY(14px)}
+#house .clad{transform:translateY(10px)}
+#house .done{transform:scale(.98);transform-origin:300px 360px}
+#house.s2 .frame{opacity:1;transform:none}
+#house.s3 .clad{opacity:1;transform:none}
+#house.s3 .plan-g{opacity:.35}
+#house.s4 .done{opacity:1;transform:none}
+#house.s4 .glow{opacity:.95}
+#house.s4 .plan-g{opacity:0}
+#house.s4 .grid-g{opacity:.35}
+#house .plan-g,#house .grid-g{transition:opacity .7s}
+#house .plan{stroke-dashoffset:0;animation:march 18s linear infinite}
+@keyframes march{to{stroke-dashoffset:-260}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.steps button{all:unset;cursor:pointer;padding:14px 14px 16px;border-right:1px solid var(--line);position:relative;transition:background .2s}
+.steps button:last-child{border-right:0}
+.steps button span{display:block;font:500 11px "DM Mono",monospace;color:var(--muted);letter-spacing:.1em}
+.steps button strong{display:block;font-family:"Bricolage Grotesque";font-size:16px;font-weight:600;margin-top:2px}
+.steps button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blue);transition:width .5s}
+.steps button.on{background:rgba(44,90,140,.06)}
+.steps button.on::after,.steps button.past::after{width:100%}
+.steps button.past::after{background:var(--pine-d)}
+.steps button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.stage-note{padding:12px 18px 16px;font-size:14px;color:var(--muted);min-height:48px;border-top:1px dashed var(--line)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:28px}}
+@media(max-width:520px){.steps strong{font-size:13.5px!important}.steps button{padding:12px 9px 14px}}
+
+/* ticker */
+.ticker{background:var(--forest);color:var(--birch);overflow:hidden;margin-top:40px}
+.ticker div{display:flex;gap:44px;white-space:nowrap;padding:16px 0;animation:tick 32s linear infinite;width:max-content;font-family:"Bricolage Grotesque";font-size:20px;font-weight:600}
+.ticker span::before{content:"⌐";margin-right:14px;color:var(--pine)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head p{max-width:420px;color:var(--muted)}
+
+/* services as drawing sheets */
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sheet{background:var(--birch);border:1px solid var(--line);border-radius:6px;padding:22px 22px 0;position:relative;display:flex;flex-direction:column;min-height:300px;transition:transform .25s,box-shadow .25s;background-image:linear-gradient(rgba(44,90,140,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(44,90,140,.07) 1px,transparent 1px);background-size:22px 22px}
+.sheet:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 24px 40px -30px rgba(31,58,46,.6)}
+.sheet svg{height:96px;width:auto;margin-bottom:14px}
+.sheet h3{font-size:25px;font-weight:700}
+.sheet p{color:var(--muted);font-size:15.5px;margin-top:8px;flex:1}
+.tblock{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1.5px solid var(--ink);margin:20px -22px 0;font:500 10.5px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tblock div{padding:8px 10px;border-right:1px solid var(--line)}
+.tblock div:last-child{border:0}
+.tblock b{display:block;color:var(--ink);font-weight:500;font-size:12px}
+.sheet.wide{grid-column:span 2;flex-direction:row;gap:26px;align-items:stretch;flex-wrap:wrap}
+.sheet.wide .txt{flex:1;min-width:220px;display:flex;flex-direction:column}
+@media(max-width:900px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sheets{grid-template-columns:1fr}.sheet.wide{grid-column:auto}}
+
+/* projects */
+.proj{background:var(--forest);color:var(--birch)}
+.proj .eyebrow{color:var(--pine)}
+.proj .head p{color:rgba(250,246,238,.7)}
+.pgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px}
+.pgrid figure{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#16291f}
+.pgrid figure:first-child{grid-row:span 2}
+.pgrid figure:nth-child(4){grid-column:span 2}
+.pgrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pgrid figure:hover img{transform:scale(1.05)}
+.pgrid figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.pgrid figcaption b{background:var(--birch);color:var(--ink);padding:7px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.pgrid figcaption i{font:500 11px "DM Mono",monospace;font-style:normal;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:6px;color:#fff}
+.ig{margin-top:26px;display:flex;align-items:center;gap:12px;color:rgba(250,246,238,.8)}
+.ig a{color:var(--pine);font-weight:700}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr 1fr;grid-template-rows:240px 240px 240px}.pgrid figure:first-child{grid-row:span 1;grid-column:span 2}.pgrid figure:nth-child(4){grid-column:span 2}}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:260px}.pgrid figure:first-child,.pgrid figure:nth-child(4){grid-column:auto}}
+.lb{position:fixed;inset:0;background:rgba(10,18,14,.92);display:none;align-items:center;justify-content:center;z-index:80;padding:24px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;border-radius:10px}
+.lb button{position:absolute;top:18px;right:20px;background:var(--birch);border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;counter-reset:s}
+.proc::before{content:"";position:absolute;top:27px;left:28px;right:28px;border-top:2px dashed var(--blue-l)}
+.proc div{position:relative;padding-right:22px}
+.proc div::before{counter-increment:s;content:"0" counter(s);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--birch);border:2px solid var(--blue);font:500 15px "DM Mono",monospace;color:var(--blue);margin-bottom:18px;position:relative}
+.proc h3{font-size:22px;font-weight:700}
+.proc p{color:var(--muted);font-size:15.5px;margin-top:6px}
+@media(max-width:820px){.proc{grid-template-columns:1fr 1fr;gap:34px 0}.proc::before{display:none}}
+@media(max-width:480px){.proc{grid-template-columns:1fr}}
+
+/* reviews: notes pinned to a site board */
+.rev{background:linear-gradient(180deg,var(--paper),#efe5d3)}
+.wall{columns:3 300px;column-gap:18px}
+.note{break-inside:avoid;margin-bottom:18px;background:var(--birch);padding:24px 22px 20px;border-radius:4px;position:relative;box-shadow:0 14px 26px -22px rgba(31,58,46,.7);transform:rotate(var(--r,0deg));transition:transform .25s}
+.note:hover{transform:rotate(0) translateY(-3px)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e98b5a,#b5491f);box-shadow:0 3px 4px rgba(0,0,0,.25)}
+.note p{font-size:16.5px}
+.note footer{display:flex;justify-content:space-between;margin-top:14px;font:500 12px "DM Mono",monospace;color:var(--muted)}
+.note .stars{font-size:13px}
+.note.big p{font-family:"Bricolage Grotesque";font-size:23px;line-height:1.2;font-weight:600}
+.src{margin-top:18px;font-size:14px;color:var(--muted)}
+
+/* planner */
+.plan-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
+.form{background:var(--birch);border:1px solid var(--line);border-radius:20px;padding:28px}
+.form>*{min-width:0}
+.q{margin-bottom:24px}
+.q>label,.q>.lbl{display:block;font:500 12px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;cursor:pointer;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14.5px;transition:all .15s}
+.chips button:hover{border-color:var(--forest)}
+.chips button.on{background:var(--forest);color:var(--birch);border-color:var(--forest)}
+.chips button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.area{display:flex;justify-content:space-between;align-items:baseline}
+.area b{font-family:"Bricolage Grotesque";font-size:30px}
+.sheet-out{position:sticky;top:90px;background:var(--blue);color:#eaf1f9;border-radius:20px;padding:26px;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+.sheet-out h3{font-size:28px;font-weight:700;color:#fff}
+.sheet-out dl{margin:18px 0 20px;font-family:"DM Mono",monospace;font-size:13.5px}
+.sheet-out dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.3)}
+.sheet-out dt{opacity:.7}
+.sheet-out dd{text-align:right;color:#fff}
+.sheet-out .btn{background:#fff;color:var(--blue);border-color:#fff;width:100%;justify-content:center}
+.sheet-out small{display:block;margin-top:12px;opacity:.75;font-size:13px}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr}.sheet-out{position:static}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.form{padding:20px}}
+
+footer.site{background:var(--ink);color:#d6d9d4;padding:60px 0 100px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.fgrid h4{font:500 12px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin-bottom:12px}
+.fgrid a{text-decoration:none}.fgrid a:hover{text-decoration:underline}
+.fgrid p{font-size:15px;line-height:1.9}
+.big-name{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(38px,6vw,72px);color:var(--birch);line-height:1;margin-bottom:14px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:10px}
+.mbar a{flex:1;justify-content:center}
+@media(max-width:760px){.mbar{display:flex}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ticker div,#house .plan,.board-top .rec i{animation:none}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Nedersta Bygg, till toppen">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="9" fill="#1f3a2e"/><path d="M9 26V16l10-7 10 7v10" fill="none" stroke="#e2b77c" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 26v-6h8v6" fill="none" stroke="#faf6ee" stroke-width="2.2"/><path d="M6 29h26" stroke="#9bb7d6" stroke-width="1.6" stroke-dasharray="2 2"/></svg>
+      <span>Nedersta Bygg<small>Tyresö · sedan ritningen</small></span>
+    </a>
+    <nav class="links" aria-label="Huvudmeny">
+      <a href="#tjanster">Tjänster</a><a href="#projekt">Projekt</a><a href="#sa-gar-det-till">Så går det till</a><a href="#omdomen">Omdömen</a>
+    </nav>
+    <a class="btn btn-dark" href="#offert">Få prisförslag</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Byggfirma i Tyresö</p>
+      <h1 style="margin-top:14px">Från ritning<br>till <em>nyckel.</em></h1>
+      <p class="lead">Renovering, ombyggnad, tillbyggnad och totalentreprenad för privatpersoner och företag. Vi hjälper till hela vägen, från startidé till slutförande och kvalitetskontroll.</p>
+      <div class="cta">
+        <a class="btn btn-dark" href="#offert">Rita ditt projekt →</a>
+        <a class="btn btn-ghost" href="#projekt">Se tidigare jobb</a>
+      </div>
+      <div class="trust">
+        <b>4,9</b>
+        <div><span class="stars" aria-hidden="true">★★★★★</span><br>av 5 i snittbetyg · 23 omdömen på Reco</div>
+      </div>
+    </div>
+
+    <div class="board reveal" aria-label="Interaktiv bild: ett hus som byggs i fyra steg">
+      <div class="board-top mono">
+        <span class="rec"><i></i>PROJEKT · TYRESÖ</span>
+        <span id="scale">BLAD 01 / 04</span>
+      </div>
+      <svg id="house" class="s1 s2 s3 s4" viewBox="0 0 600 410" role="img" aria-labelledby="houseTitle">
+        <title id="houseTitle">Ett hus från ritning till färdigt</title>
+        <defs>
+          <pattern id="boards" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#e9cfa3"/><path d="M13.3 0v10" stroke="#c69a63" stroke-width="1.4"/></pattern>
+          <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="gridl" fill="none"/></pattern>
+        </defs>
+        <g class="grid-g"><rect width="600" height="410" fill="url(#g)"/></g>
+
+        <!-- 1: ritning -->
+        <g class="plan-g">
+          <path class="plan" d="M120 360V205L270 110L420 205V360Z"/>
+          <path class="plan" d="M420 360V262H525V360"/>
+          <path class="plan" d="M160 250h56v52h-56zM324 250h56v52h-56zM248 290h44v70h-44zM448 284h50v40h-50z"/>
+          <path class="dim" d="M120 384H525M120 378v12M420 378v12M525 378v12"/>
+          <text class="dimt" x="250" y="401">12 000</text><text class="dimt" x="452" y="401">3 500</text>
+          <path class="dim" d="M90 205V360M84 205h12M84 360h12"/>
+          <text class="dimt" x="40" y="288">5 200</text>
+          <path class="dim" d="M270 110L270 86M248 86h44"/>
+          <text class="dimt" x="292" y="82">↑ 35°</text>
+        </g>
+
+        <!-- 2: stomme -->
+        <g class="layer frame">
+          <path class="stud d" d="M116 360H424M116 205H424M420 262H529M420 360H529"/>
+          <path class="stud" d="M120 360V205M150 360V205M180 360V205M210 360V205M240 360V205M270 360V205M300 360V205M330 360V205M360 360V205M390 360V205M420 360V205"/>
+          <path class="stud" d="M455 360V262M490 360V262M525 360V262"/>
+          <path class="stud d" d="M108 212L270 106L432 212"/>
+          <path class="stud" d="M160 205L200 160M220 205L230 145M320 205L310 145M380 205L340 160" style="stroke-width:4"/>
+          <path class="stud d" d="M120 300L270 215M420 300L270 215" style="stroke-width:3.4;opacity:.7"/>
+        </g>
+
+        <!-- 3: tak & fasad -->
+        <g class="layer clad">
+          <path class="skin" d="M120 360V205L270 110L420 205V360Z"/>
+          <path class="skin" d="M420 360V262H525V360Z"/>
+          <path class="roof" d="M100 214L270 100L440 214L428 222L270 116L112 222Z"/>
+          <path class="roof" d="M414 255H533V266H414Z"/>
+          <path class="win" d="M160 250h56v52h-56zM324 250h56v52h-56zM448 284h50v40h-50z"/>
+          <path d="M248 290h44v70h-44z" fill="#2f4a3a"/>
+          <circle cx="262" cy="160" r="18" fill="#35514a"/>
+        </g>
+
+        <!-- 4: klart -->
+        <g class="layer done">
+          <path class="glow" d="M163 253h50v46h-50zM327 253h50v46h-50zM451 287h44v34h-44z"/>
+          <circle class="glow" cx="262" cy="160" r="14"/>
+          <path d="M188 253v46M163 276h50M352 253v46M327 276h50M473 287v34" stroke="#2d5241" stroke-width="3"/>
+          <circle cx="284" cy="327" r="3" fill="#e2b77c"/>
+          <path d="M240 360h60v8h-60zM232 368h76v8h-76z" fill="#d9a066"/>
+          <path d="M556 360c0-40 -18-68 -18-68s-18 28-18 68z" fill="#2d5241"/><path d="M538 360v12" stroke="#5a3d22" stroke-width="4"/>
+          <path d="M60 360c0-30 -14-52 -14-52s-14 22-14 52z" fill="#3c6b52"/><path d="M46 360v12" stroke="#5a3d22" stroke-width="3"/>
+          <path d="M340 132v-24h18v36" fill="#7a5134"/>
+          <g class="smoke" fill="none" stroke="#b9b3a7" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M349 100c-8-10 8-14 0-26"/></g>
+          <circle cx="520" cy="70" r="26" fill="#f2c46a" opacity=".85"/>
+        </g>
+        <path d="M20 360H580" stroke="#1b211d" stroke-width="2"/>
+        <path d="M20 372H580" stroke="#1b211d" stroke-width="1" stroke-dasharray="3 6" opacity=".4"/>
+      </svg>
+      <div class="steps" role="tablist" aria-label="Byggsteg">
+        <button role="tab" data-s="1"><span>01</span><strong>Ritning</strong></button>
+        <button role="tab" data-s="2"><span>02</span><strong>Stomme</strong></button>
+        <button role="tab" data-s="3"><span>03</span><strong>Tak &amp; fasad</strong></button>
+        <button role="tab" data-s="4" class="on"><span>04</span><strong>Klart</strong></button>
+      </div>
+      <p class="stage-note" id="note" aria-live="polite">Klart att flytta in. Vi gör kvalitetskontrollen innan vi lämnar över nyckeln.</p>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div>
+    <span>Renovering</span><span>Ombyggnad</span><span>Tillbyggnad</span><span>Totalentreprenad</span><span>Trappor &amp; altaner</span><span>Golv &amp; lister</span><span>Snickeri på plats</span>
+    <span>Renovering</span><span>Ombyggnad</span><span>Tillbyggnad</span><span>Totalentreprenad</span><span>Trappor &amp; altaner</span><span>Golv &amp; lister</span><span>Snickeri på plats</span>
+  </div></div>
+</section>
+
+<section id="tjanster">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Tjänster</p><h2 class="h2" style="margin-top:10px">Vi utför det mesta inom bygg.</h2></div>
+      <p>För privatpersoner och företag i Tyresö och runt Stockholm. Litet eller stort, vi tar det från första skiss till sista lister.</p>
+    </div>
+    <div class="sheets">
+      <article class="sheet reveal">
+        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 86h100M20 86V40h80v46" fill="none" stroke="#2c5a8c" stroke-width="2" stroke-dasharray="5 4"/><path d="M30 86V54h24v32M66 54h24v18H66z" fill="none" stroke="#b9824a" stroke-width="3"/><path d="M14 18l18 10M24 10l-6 20" stroke="#1f3a2e" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Renovering</h3>
+        <p>Kök, badrum, golv och hela lägenheter. Vi lyssnar på hur ni vill ha det och föreslår lösningar längs vägen.</p>
+        <div class="tblock"><div>Blad<b>01</b></div><div>Typ<b>Inne</b></div><div>Skala<b>1:50</b></div></div>
+      </article>
+      <article class="sheet reveal">
+        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M14 86V36l30-22 30 22v50z" fill="none" stroke="#2c5a8c" stroke-width="2" stroke-dasharray="5 4"/><path d="M14 86V36l30-22 30 22v50" fill="none" stroke="#1f3a2e" stroke-width="3" opacity=".25"/><path d="M44 50h0M30 60l28 0M44 46v28" stroke="#b9824a" stroke-width="3"/><path d="M84 50h26M98 38l12 12-12 12" fill="none" stroke="#1f3a2e" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Ombyggnad</h3>
+        <p>Flytta väggar, öppna upp, bygga om planlösningen. Vi räknar på varje moment innan vi sätter igång.</p>
+        <div class="tblock"><div>Blad<b>02</b></div><div>Typ<b>Plan</b></div><div>Skala<b>1:100</b></div></div>
+      </article>
+      <article class="sheet reveal">
+        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M8 86V40l26-20 26 20v46z" fill="none" stroke="#1f3a2e" stroke-width="3"/><path d="M60 86V54h50v32" fill="none" stroke="#2c5a8c" stroke-width="2" stroke-dasharray="5 4"/><path d="M60 50h50" stroke="#b9824a" stroke-width="4"/></svg>
+        <h3>Tillbyggnad</h3>
+        <p>Mer plats utan att flytta. Uterum, extra rum eller en ny del av huset, byggt så det ser ut att alltid ha funnits där.</p>
+        <div class="tblock"><div>Blad<b>03</b></div><div>Typ<b>Ute</b></div><div>Skala<b>1:100</b></div></div>
+      </article>
+      <article class="sheet wide reveal">
+        <svg viewBox="0 0 160 96" aria-hidden="true"><path d="M10 86h140" stroke="#1f3a2e" stroke-width="3"/><path d="M24 86V44l40-28 40 28v42" fill="none" stroke="#2c5a8c" stroke-width="2" stroke-dasharray="5 4"/><path d="M34 86V48M48 86V38M62 86V28M76 86V36M90 86V46" stroke="#e2b77c" stroke-width="5"/><path d="M116 86V60h26v26" fill="none" stroke="#1f3a2e" stroke-width="3"/><circle cx="129" cy="40" r="10" fill="none" stroke="#b9824a" stroke-width="3"/><path d="M129 50v8" stroke="#b9824a" stroke-width="3"/></svg>
+        <div class="txt">
+          <h3>Totalentreprenad</h3>
+          <p>Ett hus, en kontakt. Vi tar hela projektet, från startidé till nyckel, och håller ihop allt däremellan. En av våra kunder lät oss bygga deras arkitektritade hus.</p>
+          <div class="tblock" style="margin-left:0;margin-right:0"><div>Blad<b>04</b></div><div>Typ<b>Hela huset</b></div><div>Ansvar<b>Vi</b></div></div>
+        </div>
+      </article>
+      <article class="sheet reveal">
+        <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 86h22v-14h22v-14h22v-14h22v-14h12" fill="none" stroke="#b9824a" stroke-width="4" stroke-linejoin="round"/><path d="M14 70l90-52" stroke="#1f3a2e" stroke-width="3"/><path d="M24 64v22M48 50v36M72 36v50M96 22v64" stroke="#2c5a8c" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
+        <h3>Trappor &amp; altaner</h3>
+        <p>Entrétrappor, räcken och altaner i trä, byggda på plats och anpassade efter huset.</p>
+        <div class="tblock"><div>Blad<b>05</b></div><div>Typ<b>Trä</b></div><div>Skala<b>1:20</b></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="projekt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Projekt</p><h2 class="h2" style="margin-top:10px">Byggt på riktigt.</h2></div>
+      <p>Några bilder från våra jobb. Klicka för att se dem större.</p>
+    </div>
+    <div class="pgrid reveal">
+      <figure data-full="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2OTg2OTMxX2FzdFpwcWIwX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ=="><img loading="lazy" alt="Ny entrétrappa med räcken och spaljé i trä" src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2OTg2OTMxX2FzdFpwcWIwX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ=="><figcaption><b>Entrétrappa i trä</b><i>01</i></figcaption></figure>
+      <figure data-full="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2ODk1MzY3X1dPUGE4SlcyX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ=="><img loading="lazy" alt="Husstomme i trä under byggnation" src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2ODk1MzY3X1dPUGE4SlcyX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ=="><figcaption><b>Stomme under byggnation</b><i>02</i></figcaption></figure>
+      <figure data-full="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2OTI3NDQ2X2ZwNmtLcEU5X29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ=="><img loading="lazy" alt="Snickare som bygger en låda i plywood utomhus" src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2OTI3NDQ2X2ZwNmtLcEU5X29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ==" style="object-position:30% 30%"><figcaption><b>Snickeri på plats</b><i>03</i></figcaption></figure>
+      <figure data-full="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2OTY0MTUwX2VlaTNvZmlYX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ=="><img loading="lazy" alt="Altan under tak med träplank och klätterväxter" src="https://d1soclrdty2wh7.cloudfront.net/eyJidWNrZXQiOiJzdGF0aWMucmVjby5zZSIsImtleSI6ImltYWdlcy8xNzQxOTU2OTY0MTUwX2VlaTNvZmlYX29yaWdpbmFsLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiaGVpZ2h0IjoxNDAwLCJmaXQiOiJpbnNpZGUifSwid2VicCI6eyJxdWFsaXR5Ijo3Mn19fQ==" style="object-position:50% 40%"><figcaption><b>Altan under tak</b><i>04</i></figcaption></figure>
+    </div>
+    <p class="ig reveal">Fler jobb finns på vår Instagram: <a href="https://www.instagram.com/nederstabygg/" target="_blank" rel="noopener">@nederstabygg</a></p>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bild"><button type="button" aria-label="Stäng">×</button><img alt=""></div>
+
+<section id="sa-gar-det-till">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Så går det till</p><h2 class="h2" style="margin-top:10px">Fyra steg. Inga överraskningar.</h2></div>
+      <p>Samma ordning varje gång, oavsett om det är ett golv eller ett helt hus.</p>
+    </div>
+    <div class="proc reveal">
+      <div><h3>Vi ses på plats</h3><p>Vi kommer ut, tittar på jobbet och lyssnar på hur ni vill ha det.</p></div>
+      <div><h3>Förslag &amp; kalkyl</h3><p>Ni får olika alternativ och en noga uträknad kalkyl, så ni vet vad det kostar innan vi börjar.</p></div>
+      <div><h3>Vi bygger</h3><p>Högt tempo, ordning på arbetsplatsen och löpande avstämning med er.</p></div>
+      <div><h3>Kvalitetskontroll</h3><p>Vi går igenom allt tillsammans innan vi lämnar över. Först då är jobbet klart.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="omdomen">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Omdömen</p><h2 class="h2" style="margin-top:10px">4,9 av 5. Från 23 kunder.</h2></div>
+      <p>Verifierade kundomdömen från Reco, med kundernas egna ord.</p>
+    </div>
+    <div class="wall">
+      <article class="note big reveal" style="--r:-1.2deg"><p>”Flera gånger har han föreslagit lösningar som blivit både snyggare och mer genomtänkta än våra ursprungliga idéer.”</p><footer><span>Anna B · renovering av lägenhet</span><span class="stars">★★★★★</span></footer></article>
+      <article class="note reveal" style="--r:1deg"><p>”Mycket duktiga och professionella hantverkare. Lyssnar på våra önskemål och löser eventuella problem galant. Dessutom supertrevliga.”</p><footer><span>Lena H</span><span class="stars">★★★★★</span></footer></article>
+      <article class="note reveal" style="--r:-.6deg"><p>”Nedersta Bygg fick uppdraget att bygga vårat arkitektritade hus. Vi är mycket nöjda med resultatet.”</p><footer><span>Anders L · nytt hus</span><span class="stars">★★★★★</span></footer></article>
+      <article class="note reveal" style="--r:.8deg"><p>”Slutresultatet blev bättre än förväntat. Känns skönt att ha hittat en bra hantverkare man kan anlita till framtida projekt.”</p><footer><span>Jimmy K · golv &amp; lister</span><span class="stars">★★★★★</span></footer></article>
+      <article class="note reveal" style="--r:-1deg"><p>”Mycket kompetent och effektivt bygg.”</p><footer><span>Håkan J</span><span class="stars">★★★★★</span></footer></article>
+      <article class="note reveal" style="--r:1.3deg"><p>”Bra underentreprenör, arbetat med senaste fem åren.”</p><footer><span>Ove L · företagskund</span><span class="stars">★★★★★</span></footer></article>
+    </div>
+    <p class="src reveal">Citaten är hämtade från Nedersta Bygg AB:s sida på Reco.se.</p>
+  </div>
+</section>
+
+<section id="offert">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Prisförslag</p><h2 class="h2" style="margin-top:10px">Rita ditt projekt.</h2></div>
+      <p>Välj vad det gäller och ungefär hur stort det är. Ni ser projektbladet fyllas i medan ni väljer, och skickar det till oss med ett klick.</p>
+    </div>
+    <div class="plan-grid">
+      <form class="form reveal" id="f" novalidate>
+        <div class="q"><span class="lbl">Vad vill ni bygga?</span>
+          <div class="chips" data-k="typ">
+            <button type="button" class="on">Renovering</button><button type="button">Ombyggnad</button><button type="button">Tillbyggnad</button><button type="button">Totalentreprenad</button><button type="button">Trappa / altan</button><button type="button">Golv</button>
+          </div>
+        </div>
+        <div class="q"><div class="area"><label for="yta" style="margin:0">Ungefärlig yta</label><b><span id="ytaV">25</span> m²</b></div>
+          <input type="range" id="yta" min="5" max="250" step="5" value="25" aria-label="Ungefärlig yta i kvadratmeter">
+        </div>
+        <div class="q"><span class="lbl">När vill ni börja?</span>
+          <div class="chips" data-k="nar">
+            <button type="button" class="on">Så snart som möjligt</button><button type="button">Inom 3 månader</button><button type="button">Senare</button>
+          </div>
+        </div>
+        <div class="q"><span class="lbl">Kund</span>
+          <div class="chips" data-k="kund"><button type="button" class="on">Privatperson</button><button type="button">Företag</button></div>
+        </div>
+        <div class="q two">
+          <div><label for="namn">Namn</label><input type="text" id="namn" autocomplete="name"></div>
+          <div><label for="tel">Telefon</label><input type="tel" id="tel" autocomplete="tel"></div>
+        </div>
+        <div class="q"><label for="ort">Ort</label><input type="text" id="ort" placeholder="t.ex. Tyresö"></div>
+        <div class="q" style="margin:0"><label for="msg">Berätta kort</label><textarea id="msg" rows="4" placeholder="Vad ska göras? Finns det ritningar eller bilder?"></textarea></div>
+      </form>
+      <aside class="sheet-out reveal" aria-live="polite">
+        <p class="mono" style="font-size:11px;letter-spacing:.16em;opacity:.8">PROJEKTBLAD · NEDERSTA BYGG</p>
+        <h3 id="oTitle">Renovering, 25 m²</h3>
+        <dl>
+          <div><dt>Typ</dt><dd id="oTyp">Renovering</dd></div>
+          <div><dt>Yta</dt><dd id="oYta">ca 25 m²</dd></div>
+          <div><dt>Start</dt><dd id="oNar">Så snart som möjligt</dd></div>
+          <div><dt>Kund</dt><dd id="oKund">Privatperson</dd></div>
+          <div><dt>Ort</dt><dd id="oOrt">–</dd></div>
+        </dl>
+        <a class="btn" id="send" href="mailto:Nederstabygg@outlook.com">Skicka projektbladet →</a>
+        <small>Öppnar ert mejlprogram med allt ifyllt. Inget skickas förrän ni trycker skicka.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap fgrid">
+    <div><p class="big-name">Nedersta Bygg</p><p>Bygg och renovering i Tyresö och runt Stockholm,<br>för privatpersoner och företag.</p></div>
+    <div><h4>Kontakt</h4><p><a href="tel:+46735042497">073-504 24 97</a><br><a href="mailto:Nederstabygg@outlook.com">Nederstabygg@outlook.com</a><br><a href="https://www.instagram.com/nederstabygg/" target="_blank" rel="noopener">Instagram @nederstabygg</a></p></div>
+    <div><h4>Adress</h4><p>Nedersta Bygg AB<br>Näsbyvägen 10A<br>135 53 Tyresö</p></div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-ghost" style="background:var(--birch)" href="tel:+46735042497">Ring</a><a class="btn btn-dark" href="#offert">Få prisförslag</a></div>
+
+<script>
+(function(){
+  var hdr=document.querySelector('header');
+  addEventListener('scroll',function(){hdr.classList.toggle('scr',scrollY>8)},{passive:true});
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // build stages
+  var house=document.getElementById('house'),btns=[].slice.call(document.querySelectorAll('.steps button')),note=document.getElementById('note'),scale=document.getElementById('scale');
+  var notes=['Allt börjar med en ritning. Vi går igenom mått, önskemål och vad som behöver göras.','Stommen reser sig. Det är nu huset får sin form, och vi stämmer av med er löpande.','Tak och fasad på plats. Huset är tätt och vi går vidare med det inre.','Klart att flytta in. Vi gör kvalitetskontrollen innan vi lämnar över nyckeln.'];
+  var cur=4,timer=null;
+  function set(n){cur=n;house.setAttribute('class','');for(var i=1;i<=n;i++)house.classList.add('s'+i);
+    btns.forEach(function(b,i){b.classList.toggle('on',i===n-1);b.classList.toggle('past',i<n-1);b.setAttribute('aria-selected',i===n-1)});
+    note.textContent=notes[n-1];scale.textContent='BLAD 0'+n+' / 04'}
+  btns.forEach(function(b){b.addEventListener('click',function(){stop();set(+b.dataset.s)})});
+  house.addEventListener('click',function(){stop();set(cur%4+1)});
+  function stop(){if(timer){clearTimeout(timer);timer=null}}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){set(1);var n=1;(function next(){timer=setTimeout(function(){n++;set(n);if(n<4)next();else timer=null},1700)})()}else{set(4)}
+
+  // lightbox
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('.pgrid figure').forEach(function(f){f.addEventListener('click',function(){lbi.src=f.dataset.full;lbi.alt=f.querySelector('img').alt;lb.classList.add('on')})});
+  lb.addEventListener('click',function(e){if(e.target!==lbi)lb.classList.remove('on')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+
+  // planner
+  var st={typ:'Renovering',nar:'Så snart som möjligt',kund:'Privatperson'};
+  document.querySelectorAll('.chips').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');st[c.dataset.k]=b.textContent;upd()})});
+  var yta=document.getElementById('yta');
+  ['yta','namn','tel','ort','msg'].forEach(function(id){document.getElementById(id).addEventListener('input',upd)});
+  function v(id){return document.getElementById(id).value.trim()}
+  function upd(){
+    document.getElementById('ytaV').textContent=yta.value;
+    document.getElementById('oTitle').textContent=st.typ+', '+yta.value+' m²';
+    document.getElementById('oTyp').textContent=st.typ;
+    document.getElementById('oYta').textContent='ca '+yta.value+' m²';
+    document.getElementById('oNar').textContent=st.nar;
+    document.getElementById('oKund').textContent=st.kund;
+    document.getElementById('oOrt').textContent=v('ort')||'–';
+    var body='Hej Nedersta Bygg!\n\nJag vill ha ett prisförslag.\n\nTyp: '+st.typ+'\nYta: ca '+yta.value+' m²\nStart: '+st.nar+'\nKund: '+st.kund+'\nOrt: '+(v('ort')||'-')+'\n\n'+(v('msg')||'')+'\n\nNamn: '+v('namn')+'\nTelefon: '+v('tel');
+    document.getElementById('send').href='mailto:Nederstabygg@outlook.com?subject='+encodeURIComponent('Prisförslag: '+st.typ+', ca '+yta.value+' m²')+'&body='+encodeURIComponent(body);
+  }
+  upd();
+})();
+</script>
+<!-- Rörelse: GSAP + Lenis + React Bits (samma som svaradirekt.netlify.app) -->
+<script>window.FX={"aurora":{"target":".hero","colors":["#e2b77c","#2d5241","#faf6ee"],"light":true,"opacity":0.55,"height":620},"star":{"selector":".hero .btn-dark","color":"#e2b77c"},"offset":80}</script>
+<script src="fx.js" defer></script>
+<div style="padding:14px 20px;text-align:center;font:12px/1.5 system-ui,sans-serif;background:#0b1220;color:#cbd5e1">Design och kod © 2026 Svara-Direkt (svara-direkt.se). Förslag till Nedersta Bygg – får inte kopieras eller användas utan avtal.</div>
+</body>
+</html>

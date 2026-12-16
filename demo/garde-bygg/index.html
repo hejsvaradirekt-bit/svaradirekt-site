@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garde Bygg AB – Entreprenad, bygg &amp; snickeri | Svartsjö, Ekerö</title>
+<meta name="description" content="Garde Bygg AB i Svartsjö, Ekerö. Husbyggen, ROT-renoveringar, tak och platsbyggda möbler. 4,8 av 5 från 35 omdömen på Reco.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--cobalt:#28368f;--cobalt-d:#1b2566;--peri:#cfd3ec;--peri-l:#e9ebf7;--cream:#f7f2e8;--paper:#fffdf8;--ink:#171a2b;--muted:#5b6079;--mustard:#e7a53a;--line:rgba(23,26,43,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.script{font-family:Yellowtail,cursive;font-weight:400;letter-spacing:0}
+.wide{font-stretch:125%}
+.tiny{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-stretch:115%}
+.h2{font-size:clamp(36px,5.4vw,68px);font-weight:900;font-stretch:112%;line-height:.98;letter-spacing:-.02em;overflow-wrap:break-word}
+.h2 .script{color:var(--cobalt);font-size:1.08em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-stretch:110%;border:2px solid var(--cobalt);transition:transform .15s,box-shadow .15s;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(40,54,143,.6)}
+.btn-c{background:var(--cobalt);color:#fff}
+.btn-o{background:transparent;color:var(--cobalt)}
+
+header{position:sticky;top:0;z-index:40;background:rgba(247,242,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scr{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-family:Yellowtail;font-weight:400;font-size:30px;color:var(--cobalt);line-height:1;white-space:nowrap}
+.brand small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--muted);font-stretch:115%;white-space:nowrap}
+.links{display:flex;gap:26px;font-weight:600}
+.links a{text-decoration:none;opacity:.75}.links a:hover{opacity:1}
+@media(max-width:880px){.links{display:none}}
+@media(max-width:760px){.nav>.btn{display:none}}
+
+/* hero */
+.hero{padding:44px 0 56px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(50px,7.4vw,104px);font-weight:900;font-stretch:112%;line-height:.92;letter-spacing:-.03em}
+.hero h1 .script{display:block;color:var(--cobalt);font-size:1.12em;line-height:1.05;margin-top:.06em;transform:rotate(-4deg);transform-origin:left;letter-spacing:0}
+.lead{font-size:19px;color:var(--muted);max-width:470px;margin:26px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.rate{display:flex;align-items:center;gap:14px;margin-top:30px}
+.rate .num{font-size:44px;font-weight:900;font-stretch:118%;line-height:1;color:var(--cobalt)}
+.rate .stars{color:var(--mustard);letter-spacing:3px}
+.rate p{font-size:14px;color:var(--muted);line-height:1.4}
+@media(max-width:920px){.hgrid{grid-template-columns:1fr}}
+
+/* offert vs faktura */
+.cmp{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.papers{position:relative;aspect-ratio:5/6;max-height:600px;width:100%}
+.sheet{position:absolute;inset:0;background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -34px rgba(27,37,102,.55),0 0 0 1px var(--line);padding:30px 30px 26px;font-family:"Courier Prime",monospace;color:#2a2d3d;display:flex;flex-direction:column;overflow:hidden}
+.sheet.fak{background:#f4f6ff;clip-path:inset(0 0 0 var(--x,50%))}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #2a2d3d;padding-bottom:14px}
+.sheet .doc{font-family:Archivo;font-weight:900;font-stretch:125%;font-size:30px;letter-spacing:.04em;color:var(--cobalt)}
+.sheet .meta{font-size:12px;text-align:right;line-height:1.5}
+.sheet .to{font-size:13px;margin:14px 0 8px;color:var(--muted)}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.row{display:grid;grid-template-columns:1fr minmax(70px,42%) 26px;gap:12px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px dashed rgba(42,45,61,.22)}
+.row .bar{height:10px;border-radius:4px;background:repeating-linear-gradient(90deg,#2a2d3d 0 3px,transparent 3px 6px);opacity:.55}
+.fak .row .bar{background:var(--cobalt);opacity:.9}
+.row .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--cobalt);display:grid;place-items:center;color:#fff;font-size:13px;font-family:Archivo;font-weight:900;transition:background .25s,transform .25s;transform:scale(.6);opacity:.3}
+.off .ck{visibility:hidden}
+.row.ok .ck{background:var(--cobalt);transform:scale(1);opacity:1}
+.sum{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #2a2d3d;padding-top:14px;margin-top:8px;font-weight:700;font-size:16px}
+.sum .bar{width:42%;height:14px;border-radius:4px;background:repeating-linear-gradient(90deg,#2a2d3d 0 3px,transparent 3px 6px);opacity:.55}
+.fak .sum .bar{background:var(--cobalt);opacity:.9}
+.stamp{position:absolute;right:22px;top:16%;transform:rotate(-12deg) scale(1.6);opacity:0;border:4px solid var(--cobalt);color:var(--cobalt);padding:8px 16px 6px;border-radius:8px;font-family:Archivo;font-weight:900;font-stretch:125%;font-size:26px;letter-spacing:.08em;transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1);mix-blend-mode:multiply;pointer-events:none}
+.stamp small{display:block;font-size:10px;letter-spacing:.2em;font-weight:800}
+.cmp.done .stamp{opacity:.92;transform:rotate(-12deg) scale(1)}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;z-index:5;cursor:ew-resize}
+.handle::before{content:"";position:absolute;top:-10px;bottom:-10px;left:-1.5px;width:3px;background:var(--cobalt);border-radius:3px}
+.handle button{all:unset;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(27,37,102,.7);cursor:ew-resize;font-family:Archivo;font-weight:900;font-size:18px}
+.handle button:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.labels{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--muted)}
+.labels b{color:var(--ink)}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:520px){.sheet{padding:20px 18px}.sheet .doc{font-size:22px}.row{font-size:13px;grid-template-columns:1fr 34% 22px;gap:8px}.row .ck{width:20px;height:20px}.papers{aspect-ratio:4/5.4}.stamp{font-size:17px;right:auto;left:16px;top:auto;bottom:8px}}
+
+/* star strip */
+.strip{background:var(--cobalt);color:#fff;overflow:hidden}
+.strip div{display:flex;gap:36px;white-space:nowrap;padding:15px 0;width:max-content;animation:run 30s linear infinite;font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
+.strip span{color:var(--mustard)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.head p{max-width:420px;color:var(--muted)}
+
+/* services list */
+.svc{border-top:2px solid var(--ink)}
+.svc details{border-bottom:1px solid var(--line)}
+.svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:18px;align-items:center;padding:24px 4px;transition:background .2s}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary:hover{background:rgba(40,54,143,.04)}
+.svc .n{font-weight:900;font-stretch:125%;color:var(--cobalt);font-size:15px}
+.svc h3{font-size:clamp(26px,3.6vw,44px);font-weight:900;font-stretch:115%;letter-spacing:-.02em;line-height:1.05;overflow-wrap:break-word}
+.svc .pl{width:44px;height:44px;border-radius:50%;border:2px solid var(--cobalt);display:grid;place-items:center;color:var(--cobalt);font-size:22px;font-weight:800;transition:transform .3s,background .3s,color .3s}
+.svc details[open] .pl{transform:rotate(45deg);background:var(--cobalt);color:#fff}
+.svc .body{padding:0 4px 28px 92px;color:var(--muted);font-size:17px;max-width:760px}
+.svc .body em{font-style:normal;color:var(--ink);font-weight:600}
+@media(max-width:600px){.svc summary{grid-template-columns:44px minmax(0,1fr) auto;gap:12px}.svc .body{padding-left:4px}.svc .pl{width:36px;height:36px}}
+
+/* honest quote */
+.honest{background:var(--cobalt);color:#fff;position:relative;overflow:hidden}
+.honest .h2 .script{color:var(--mustard)}
+.honest .head p{color:rgba(255,255,255,.75)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:28px}
+.card .k{font-family:Yellowtail;font-size:46px;color:var(--mustard);line-height:1}
+.card h3{font-size:24px;font-weight:800;font-stretch:112%;margin:8px 0 8px}
+.card p{color:rgba(255,255,255,.78)}
+.big-q{margin-top:44px;font-size:clamp(22px,2.6vw,32px);line-height:1.3;font-weight:600;max-width:900px}
+.big-q span{display:block;margin-top:14px;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--peri);font-stretch:115%}
+.badge-bg{position:absolute;right:-120px;top:-120px;width:420px;opacity:.08;pointer-events:none}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+
+/* reviews */
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rv{background:var(--paper);border-radius:20px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;transition:transform .25s}
+.rv:hover{transform:translateY(-4px)}
+.rv .st{color:var(--mustard);letter-spacing:3px}
+.rv p{font-size:16.5px}
+.rv footer{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.rv footer i{width:34px;height:34px;border-radius:50%;background:var(--peri-l);color:var(--cobalt);display:grid;place-items:center;font-style:normal;font-weight:900}
+.rv.tall{grid-row:span 2;background:var(--peri-l)}
+.rv.tall p{font-size:19px}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr 1fr}.rv.tall{grid-row:auto;grid-column:span 2}}
+@media(max-width:580px){.rgrid{grid-template-columns:1fr}.rv.tall{grid-column:auto}}
+.src{margin-top:18px;font-size:14px;color:var(--muted)}
+
+/* area */
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.area svg{width:100%;height:auto}
+@media(max-width:820px){.area{grid-template-columns:1fr}}
+
+/* form */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.form{background:var(--paper);border-radius:22px;border:1px solid var(--line);padding:28px}
+.q{margin-bottom:22px}
+.q>.l,.q label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-stretch:112%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;cursor:pointer;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14.5px;transition:all .15s}
+.chips button:hover{border-color:var(--cobalt)}
+.chips button.on{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.chips button:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+input,textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--cobalt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+.side{position:sticky;top:96px}
+.side .contact{background:var(--ink);color:#fff;border-radius:22px;padding:28px}
+.side .contact a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.side .contact a:last-child{border:0}
+.side .contact a span{color:var(--peri);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;flex:none}
+@media(max-width:880px){.fgrid{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.form{padding:20px}}
+
+footer.site{background:var(--cobalt-d);color:#dfe2f3;padding:56px 0 110px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot .script{font-size:54px;color:#fff;line-height:1}
+.foot p{font-size:15px;line-height:1.9}
+
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:10px}
+.mbar a{flex:1;justify-content:center}
+@media(max-width:760px){.mbar{display:flex}}
+
+.rev{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+.no-js .rev{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.strip div{animation:none}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Garde Bygg, till toppen">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#fff" stroke="#28368f" stroke-width="3"/><circle cx="24" cy="24" r="17" fill="none" stroke="#28368f" stroke-width="1"/><path d="M17 15l1 2.2 2.3.2-1.8 1.5.6 2.3-2.1-1.3-2 1.3.6-2.3-1.8-1.5 2.3-.2zM24 12l1 2.2 2.3.2-1.8 1.5.6 2.3-2.1-1.3-2 1.3.6-2.3-1.8-1.5 2.3-.2zM31 15l1 2.2 2.3.2-1.8 1.5.6 2.3-2.1-1.3-2 1.3.6-2.3-1.8-1.5 2.3-.2z" fill="#28368f"/><text x="24" y="31" text-anchor="middle" font-family="Yellowtail,cursive" font-size="15" fill="#28368f">GB</text><path d="M10 33c8-3 20-3 28 0" stroke="#28368f" stroke-width="2" fill="none"/></svg>
+      <span><b>Garde Bygg</b><small>ENTREPRENAD · BYGG &amp; SNICKERI</small></span>
+    </a>
+    <nav class="links" aria-label="Huvudmeny"><a href="#tjanster">Tjänster</a><a href="#arlig-offert">Ärlig offert</a><a href="#omdomen">Omdömen</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn btn-c" href="#kontakt">Be om offert</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hgrid">
+    <div class="rev">
+      <p class="tiny" style="color:var(--cobalt)">Svartsjö · Ekerö</p>
+      <h1 style="margin-top:16px">Offerten<span class="script">håller.</span></h1>
+      <p class="lead">Husbyggen, ROT-renoveringar, tak och platsbyggda möbler. Material, timpris, servicebil och tidsåtgång står med från början, så att fakturan blir det ni räknade med.</p>
+      <div class="cta"><a class="btn btn-c" href="#kontakt">Be om en ärlig offert →</a><a class="btn btn-o" href="#tjanster">Vad vi bygger</a></div>
+      <div class="rate"><span class="num">4,8</span><p><span class="stars" aria-hidden="true">★★★★★</span><br>av 5 i snittbetyg från 35 omdömen på Reco</p></div>
+    </div>
+
+    <div class="cmp rev" id="cmp">
+      <div class="papers" id="papers">
+        <div class="sheet off" aria-hidden="true">
+          <div class="top"><span class="doc">OFFERT</span><span class="meta">Garde Bygg AB<br>Svartsjö</span></div>
+          <p class="to">Ombyggnad förråd → sovrum, ny altan</p>
+          <div class="rows">
+            <div class="row" data-i="0"><span>Material</span><span class="bar" style="width:86%"></span><span class="ck">✓</span></div>
+            <div class="row" data-i="1"><span>Timpris</span><span class="bar" style="width:64%"></span><span class="ck">✓</span></div>
+            <div class="row" data-i="2"><span>Servicebil</span><span class="bar" style="width:22%"></span><span class="ck">✓</span></div>
+            <div class="row" data-i="3"><span>Tidsåtgång</span><span class="bar" style="width:54%"></span><span class="ck">✓</span></div>
+            <div class="row" data-i="4"><span>Tillägg</span><span class="bar" style="width:30%"></span><span class="ck">✓</span></div>
+          </div>
+          <div class="sum"><span>Summa</span><span class="bar"></span></div>
+        </div>
+        <div class="sheet fak" aria-hidden="true">
+          <div class="top"><span class="doc">FAKTURA</span><span class="meta">Garde Bygg AB<br>Svartsjö</span></div>
+          <p class="to">Ombyggnad förråd → sovrum, ny altan</p>
+          <div class="rows">
+            <div class="row"><span>Material</span><span class="bar" style="width:86%"></span><span class="ck">✓</span></div>
+            <div class="row"><span>Timpris</span><span class="bar" style="width:64%"></span><span class="ck">✓</span></div>
+            <div class="row"><span>Servicebil</span><span class="bar" style="width:22%"></span><span class="ck">✓</span></div>
+            <div class="row"><span>Tidsåtgång</span><span class="bar" style="width:54%"></span><span class="ck">✓</span></div>
+            <div class="row"><span>Tillägg</span><span class="bar" style="width:30%"></span><span class="ck">✓</span></div>
+          </div>
+          <div class="sum"><span>Summa</span><span class="bar"></span></div>
+        </div>
+        <div class="stamp">STÄMMER<small>INGA ÖVERRASKNINGAR</small></div>
+        <div class="handle" id="handle"><button type="button" id="knob" role="slider" aria-label="Jämför offert och faktura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⇆</button></div>
+      </div>
+      <div class="labels"><span>← <b>Offert</b></span><span>Dra för att jämföra</span><span><b>Faktura</b> →</span></div>
+      <p class="cap">Illustration. Bygger på vad en kund berättar i ett omdöme: offerten tog upp material, timpris, servicebil och tidsåtgång, och fakturan stämde.</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+  Entreprenad <span>★</span> Bygg <span>★</span> Snickeri <span>★</span> Husbyggen <span>★</span> ROT <span>★</span> Tak &amp; takfönster <span>★</span> Kök <span>★</span> Platsbyggda möbler <span>★</span>
+  Entreprenad <span>★</span> Bygg <span>★</span> Snickeri <span>★</span> Husbyggen <span>★</span> ROT <span>★</span> Tak &amp; takfönster <span>★</span> Kök <span>★</span> Platsbyggda möbler <span>★</span>
+</div></div>
+
+<section id="tjanster">
+  <div class="wrap">
+    <div class="head rev"><div><p class="tiny" style="color:var(--cobalt)">Tjänster</p><h2 class="h2" style="margin-top:12px">Från stomme <span class="script">till skåplucka.</span></h2></div><p>Vi gör jobb åt både privatpersoner och företag, stora som små. Klicka på en rad för att läsa mer.</p></div>
+    <div class="svc rev">
+      <details open><summary><span class="n">01</span><h3>Husbyggen</h3><span class="pl" aria-hidden="true">+</span></summary><div class="body">Hus i <em>lösvirke</em> eller <em>prefabricerat</em>. Vi kan ta <em>totalansvar</em> för hela bygget, så att ni har en kontakt från start till nyckel.</div></details>
+      <details><summary><span class="n">02</span><h3>ROT-renoveringar</h3><span class="pl" aria-hidden="true">+</span></summary><div class="body">Mindre och större renoveringar inom ROT. Till exempel <em>köksrenoveringar</em> från golv till fläkt, <em>ombyggnader</em> som ett förråd som blir sovrum, och <em>altaner</em>.</div></details>
+      <details><summary><span class="n">03</span><h3>Tak &amp; takfönster</h3><span class="pl" aria-hidden="true">+</span></summary><div class="body">Takrenovering, byte av <em>råspont</em>, nytt innertak och <em>takfönster</em>, även i badrum. Noggrann uppmätning innan vi sågar.</div></details>
+      <details><summary><span class="n">04</span><h3>Platsbyggda möbler</h3><span class="pl" aria-hidden="true">+</span></summary><div class="body">Snickeri byggt på plats och efter måtten i ert hem. Även montage av <em>köksluckor och täcksidor</em>.</div></details>
+      <details><summary><span class="n">05</span><h3>Rätt hantverkare</h3><span class="pl" aria-hidden="true">+</span></summary><div class="body">Vi samarbetar med seriösa och yrkesstolta hantverkare, till exempel <em>elektriker</em>. Ni får antingen totalansvar från oss, eller kontakten till rätt underentreprenör.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="honest" id="arlig-offert">
+  <svg class="badge-bg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="1.5"/><text x="50" y="58" text-anchor="middle" font-family="Yellowtail" font-size="24" fill="#fff">Garde</text></svg>
+  <div class="wrap">
+    <div class="head rev"><div><p class="tiny" style="color:var(--peri)">Så räknar vi</p><h2 class="h2" style="margin-top:12px">En ärlig offert. <span class="script">Inga överraskningar.</span></h2></div><p>Ni ska kunna hålla koll på kostnaden hela vägen, även när ni ändrar er under bygget.</p></div>
+    <div class="three">
+      <div class="card rev"><span class="k">1</span><h3>Allt står med</h3><p>Material, timpris, servicebil och tidsåtgång. Inget göms längre ner.</p></div>
+      <div class="card rev"><span class="k">2</span><h3>Ändringar prissätts</h3><p>Vill ni ändra något under bygget får ni veta vad tillägget kostar innan vi gör det.</p></div>
+      <div class="card rev"><span class="k">3</span><h3>Fakturan stämmer</h3><p>Det ni fick i offerten och tilläggen är det som står på fakturan.</p></div>
+    </div>
+    <p class="big-q rev">”Garde Bygg var de enda vi upplevde återkom med en ärlig offert i allt från materialkostnad, timpris, servicebil och tidsåtgång … det uppstod aldrig några överraskningar.”<span>Fredrik B · ombyggnad &amp; ny altan, Bålsta</span></p>
+  </div>
+</section>
+
+<section id="omdomen">
+  <div class="wrap">
+    <div class="head rev"><div><p class="tiny" style="color:var(--cobalt)">Omdömen</p><h2 class="h2" style="margin-top:12px">4,8 av 5. <span class="script">35 omdömen.</span></h2></div><p>Kundernas egna ord från Reco.</p></div>
+    <div class="rgrid">
+      <article class="rv tall rev"><span class="st">★★★★★</span><p>”Vi anlitade Garde Bygg för en omfattande renovering och ombyggnation av vårt hus och är mycket nöjda. De levererade högkvalitativt arbete inom utsatt tid, deras kommunikation var utmärkt … Efter husrenoveringen har vi anlitat dem på nytt för mindre projekt hemma.”</p><footer><i>R</i>Robin N · husrenovering</footer></article>
+      <article class="rv rev"><span class="st">★★★★★</span><p>”William byggde in ett takfönster i mitt badrum. Han var väldigt noggrann med uppmätningen och genomförande.”</p><footer><i>K</i>Kristin M · takfönster</footer></article>
+      <article class="rv rev"><span class="st">★★★★★</span><p>”Får alltid en tydlig kostnadsbild och genomgång inför arbeten jag har beställt.”</p><footer><i>S</i>Stefan B · återkommande kund</footer></article>
+      <article class="rv rev"><span class="st">★★★★★</span><p>”Jag fick mitt kök totalrenoverat … Jag fick även hjälp med planeringen och tips på vad som skulle ge köket ännu ett lyft.”</p><footer><i>W</i>William R · kök</footer></article>
+      <article class="rv rev"><span class="st">★★★★★</span><p>”Resultatet av genomfört arbete blev mycket bra – och dessutom inom budget för offerten!”</p><footer><i>M</i>Magnus D · takrenovering</footer></article>
+    </div>
+    <p class="src rev">Citaten är hämtade, ibland förkortade, från Garde Bygg AB:s sida på Reco.se.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap area">
+    <div class="rev">
+      <p class="tiny" style="color:var(--cobalt)">Var vi jobbar</p>
+      <h2 class="h2" style="margin-top:12px">Utgår från <span class="script">Färingsö.</span></h2>
+      <p style="color:var(--muted);font-size:18px;margin-top:18px;max-width:460px">Vi utgår från Svartsjö i Ekerö kommun. En kund i Bålsta skriver att milersättningen var väl värd resultatet, så hör av er även om ni bor en bit bort.</p>
+    </div>
+    <svg viewBox="0 0 420 300" class="rev" role="img" aria-label="Karta i illustrerad form: Svartsjö i mitten, Ekerö, Stockholm och Bålsta runt omkring">
+      <defs><radialGradient id="rg"><stop offset="0" stop-color="#28368f" stop-opacity=".18"/><stop offset="1" stop-color="#28368f" stop-opacity="0"/></radialGradient></defs>
+      <path d="M0 210 C60 190 90 240 150 220 S260 170 300 200 S380 250 420 230 V300 H0Z" fill="#cfd3ec" opacity=".7"/>
+      <path d="M40 120 C90 100 120 150 180 130 S300 90 360 120" fill="none" stroke="#cfd3ec" stroke-width="22" stroke-linecap="round" opacity=".7"/>
+      <circle cx="190" cy="150" r="120" fill="url(#rg)"/>
+      <circle cx="190" cy="150" r="70" fill="none" stroke="#28368f" stroke-dasharray="4 6" opacity=".5"/>
+      <circle cx="190" cy="150" r="118" fill="none" stroke="#28368f" stroke-dasharray="4 6" opacity=".3"/>
+      <circle cx="190" cy="150" r="11" fill="#28368f"/><circle cx="190" cy="150" r="20" fill="none" stroke="#28368f" stroke-width="2"/>
+      <text x="190" y="190" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="15" fill="#171a2b">Svartsjö</text>
+      <circle cx="262" cy="205" r="6" fill="#e7a53a"/><text x="272" y="210" font-family="Archivo" font-weight="600" font-size="13" fill="#171a2b">Ekerö</text>
+      <circle cx="350" cy="190" r="6" fill="#e7a53a"/><text x="330" y="176" font-family="Archivo" font-weight="600" font-size="13" fill="#171a2b">Stockholm</text>
+      <circle cx="92" cy="62" r="6" fill="#e7a53a"/><text x="104" y="66" font-family="Archivo" font-weight="600" font-size="13" fill="#171a2b">Bålsta</text>
+      <text x="12" y="290" font-family="Archivo" font-size="10" fill="#5b6079">Illustration, inte skalenlig</text>
+    </svg>
+  </div>
+</section>
+
+<section id="kontakt" style="background:var(--peri-l)">
+  <div class="wrap">
+    <div class="head rev"><div><p class="tiny" style="color:var(--cobalt)">Kontakt</p><h2 class="h2" style="margin-top:12px">Be om en <span class="script">ärlig offert.</span></h2></div><p>Berätta kort vad ni vill göra, så hör vi av oss och bokar in ett möte.</p></div>
+    <div class="fgrid">
+      <form class="form rev" id="f" novalidate>
+        <div class="q"><span class="l">Vad gäller det?</span><div class="chips" data-k="typ"><button type="button" class="on">Renovering</button><button type="button">Kök</button><button type="button">Tak / takfönster</button><button type="button">Husbygge</button><button type="button">Altan</button><button type="button">Platsbyggt snickeri</button></div></div>
+        <div class="q"><span class="l">Kund</span><div class="chips" data-k="kund"><button type="button" class="on">Privatperson</button><button type="button">Företag</button></div></div>
+        <div class="q two"><div><label for="namn">Namn</label><input id="namn" autocomplete="name"></div><div><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel"></div></div>
+        <div class="q"><label for="ort">Ort</label><input id="ort" placeholder="t.ex. Ekerö"></div>
+        <div class="q"><label for="msg">Berätta kort</label><textarea id="msg" rows="4" placeholder="Vad ska göras, och när skulle det passa?"></textarea></div>
+        <a class="btn btn-c" id="send" href="mailto:garde.byggab@gmail.com" style="width:100%;justify-content:center">Skicka förfrågan →</a>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">Öppnar ert mejlprogram med allt ifyllt. Inget skickas förrän ni trycker skicka.</p>
+      </form>
+      <aside class="side rev">
+        <div class="contact">
+          <p class="script" style="font-size:40px;line-height:1;margin-bottom:10px">Garde Bygg AB</p>
+          <a href="tel:+46763916436"><span>Ring</span>076-391 64 36</a>
+          <a href="mailto:garde.byggab@gmail.com"><span>Mejl</span>garde.byggab@gmail.com</a>
+          <a href="https://www.facebook.com/p/Garde-Bygg-AB-100083029005834/" target="_blank" rel="noopener"><span>Facebook</span>Garde Bygg AB</a>
+          <a href="#kontakt" style="pointer-events:none"><span>Adress</span>Prästnibblevägen 30, 179 96 Svartsjö</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap foot"><span class="script">Garde Bygg</span><p>Garde Bygg AB · Entreprenad, bygg &amp; snickeri<br>Prästnibblevägen 30, 179 96 Svartsjö · 076-391 64 36</p></div></footer>
+<div class="mbar"><a class="btn btn-o" style="background:var(--cream)" href="tel:+46763916436">Ring</a><a class="btn btn-c" href="#kontakt">Be om offert</a></div>
+
+<script>
+(function(){
+  var hdr=document.querySelector('header');
+  addEventListener('scroll',function(){hdr.classList.toggle('scr',scrollY>8)},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+
+  // offert vs faktura
+  var cmp=document.getElementById('cmp'),papers=document.getElementById('papers'),knob=document.getElementById('knob');
+  var rows=[].slice.call(document.querySelectorAll(".sheet.fak .row"));
+  var x=50,dragging=false,demo=null;
+  function set(v){x=Math.max(0,Math.min(100,v));papers.style.setProperty('--x',x+'%');knob.setAttribute('aria-valuenow',Math.round(x));
+    // a row is "checked" once the faktura has been revealed past it (handle moved left of ~30%)
+    var done=0;rows.forEach(function(r){var ok=x<=35;r.classList.toggle('ok',ok);if(ok)done++});
+    cmp.classList.toggle('done',x<=12)}
+  // check rows one by one as the handle moves left: stagger by position
+  function set2(v){set(v);var t=(100-x)/88;rows.forEach(function(r,i){r.classList.toggle('ok',t>=(i+1)/rows.length*.9)})}
+  function fromEvent(e){var r=papers.getBoundingClientRect();var cx=(e.touches?e.touches[0].clientX:e.clientX);return (cx-r.left)/r.width*100}
+  function stopDemo(){if(demo){clearTimeout(demo);demo=null}}
+  papers.addEventListener('pointerdown',function(e){stopDemo();dragging=true;papers.setPointerCapture(e.pointerId);set2(fromEvent(e))});
+  papers.addEventListener('pointermove',function(e){if(dragging)set2(fromEvent(e))});
+  papers.addEventListener('pointerup',function(){dragging=false});
+  papers.addEventListener('pointercancel',function(){dragging=false});
+  knob.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){stopDemo();set2(x-5);e.preventDefault()}if(e.key==='ArrowRight'){stopDemo();set2(x+5);e.preventDefault()}if(e.key==='Home'){set2(0)}if(e.key==='End'){set2(100)}});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  set2(reduce?8:96);
+  if(!reduce){
+    // time-based demo: sweep the handle from right to left once
+    var start=null,from=96,to=8,dur=2600;
+    var go=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!start){go.disconnect();start=performance.now();(function step(){if(start===-1)return;var p=Math.min(1,(performance.now()-start)/dur);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;set2(from+(to-from)*e);if(p<1)demo=setTimeout(step,30)})()}},{threshold:.4});
+    go.observe(papers);
+    papers.addEventListener('pointerdown',function(){start=-1},{once:true});
+  }
+
+  // only one service open at a time
+  var ds=[].slice.call(document.querySelectorAll('.svc details'));
+  ds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+
+  // form
+  var st={typ:'Renovering',kund:'Privatperson'};
+  document.querySelectorAll('.chips').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');st[c.dataset.k]=b.textContent;upd()})});
+  ['namn','tel','ort','msg'].forEach(function(id){document.getElementById(id).addEventListener('input',upd)});
+  function v(id){return document.getElementById(id).value.trim()}
+  function upd(){var body='Hej Garde Bygg!\n\nJag vill gärna ha en offert.\n\nGäller: '+st.typ+'\nKund: '+st.kund+'\nOrt: '+(v('ort')||'-')+'\n\n'+(v('msg')||'')+'\n\nNamn: '+v('namn')+'\nTelefon: '+v('tel');
+    document.getElementById('send').href='mailto:garde.byggab@gmail.com?subject='+encodeURIComponent('Offertförfrågan: '+st.typ)+'&body='+encodeURIComponent(body)}
+  upd();
+})();
+</script>
+<!-- Rörelse: GSAP + Lenis + React Bits (samma som svaradirekt.netlify.app) -->
+<script>window.FX={"aurora":{"target":".hero","colors":["#cfd3ec","#28368f","#e9ebf7"],"light":true,"opacity":0.55,"height":620},"star":{"selector":".hero .btn-c","color":"#ffffff"},"offset":80}</script>
+<script src="fx.js" defer></script>
+<div style="padding:14px 20px;text-align:center;font:12px/1.5 system-ui,sans-serif;background:#0b1220;color:#cbd5e1">Design och kod © 2026 Svara-Direkt (svara-direkt.se). Förslag till Garde Bygg AB – får inte kopieras eller användas utan avtal.</div>
+</body>
+</html>
