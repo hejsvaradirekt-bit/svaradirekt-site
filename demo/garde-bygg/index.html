@@ -79,6 +79,22 @@ header.scr{border-color:var(--line)}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
 @media(max-width:520px){.sheet{padding:20px 18px}.sheet .doc{font-size:22px}.row{font-size:13px;grid-template-columns:1fr 34% 22px;gap:8px}.row .ck{width:20px;height:20px}.papers{aspect-ratio:4/5.4}.stamp{font-size:17px;right:auto;left:16px;top:auto;bottom:8px}}
 
+
+/* phones: the two sheets stacked instead of the drag slider */
+@media(max-width:520px){
+.papers{aspect-ratio:auto;max-height:none;display:grid;gap:14px}
+.sheet{position:relative;inset:auto;min-height:0}
+.sheet.fak{clip-path:none}
+.sheet .rows{gap:4px}
+.off .ck{visibility:visible}
+.row .ck{background:var(--cobalt);transform:scale(1);opacity:1}
+.handle,.labels{display:none}
+.stamp{position:relative;left:auto;right:auto;top:auto;bottom:auto;justify-self:center;opacity:.92;transform:rotate(-6deg) scale(1);font-size:20px}
+.papers{padding-bottom:18px}.cap{margin-top:14px}
+}
+a[href^="tel:"]{white-space:nowrap}
+.mob-only{display:none}@media(max-width:520px){.mob-only{display:inline}}
+
 /* star strip */
 .strip{background:var(--cobalt);color:#fff;overflow:hidden}
 .strip div{display:flex;gap:36px;white-space:nowrap;padding:15px 0;width:max-content;animation:run 30s linear infinite;font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
@@ -228,7 +244,7 @@ footer.site{background:var(--cobalt-d);color:#dfe2f3;padding:56px 0 110px}
         <div class="handle" id="handle"><button type="button" id="knob" role="slider" aria-label="Jämför offert och faktura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⇆</button></div>
       </div>
       <div class="labels"><span>← <b>Offert</b></span><span>Dra för att jämföra</span><span><b>Faktura</b> →</span></div>
-      <p class="cap">Illustration. Bygger på vad en kund berättar i ett omdöme: offerten tog upp material, timpris, servicebil och tidsåtgång, och fakturan stämde.</p>
+      <p class="cap"><span class="mob-only">Offerten och fakturan, rad för rad. </span>Illustration. Bygger på vad en kund berättar i ett omdöme: offerten tog upp material, timpris, servicebil och tidsåtgång, och fakturan stämde.</p>
     </div>
   </div>
 </section>
@@ -282,7 +298,7 @@ footer.site{background:var(--cobalt-d);color:#dfe2f3;padding:56px 0 110px}
   <div class="wrap area">
     <div class="rev">
       <p class="tiny" style="color:var(--cobalt)">Var vi jobbar</p>
-      <h2 class="h2" style="margin-top:12px">Utgår från <span class="script">Färingsö.</span></h2>
+      <h2 class="h2" style="margin-top:12px">Utgår från <span class="script">Svartsjö.</span></h2>
       <p style="color:var(--muted);font-size:18px;margin-top:18px;max-width:460px">Vi utgår från Svartsjö i Ekerö kommun. En kund i Bålsta skriver att milersättningen var väl värd resultatet, så hör av er även om ni bor en bit bort.</p>
     </div>
     <svg viewBox="0 0 420 300" class="rev" role="img" aria-label="Karta i illustrerad form: Svartsjö i mitten, Ekerö, Stockholm och Bålsta runt omkring">
