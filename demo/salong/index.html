@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salong Sax – exempelsida av Svara-Direkt</title>
+<meta name="description" content="Exempelsida gjord av Svara-Direkt. Salong Sax är en påhittad salong.">
+<meta name="robots" content="noindex">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  :root { --bg: #f6dccb; --ink: #43170a; --ease: cubic-bezier(.65, 0, .2, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; background: var(--bg); color: var(--ink); transition: background 1.1s var(--ease), color .6s; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bar { background: #17110e; color: #efe3da; font-size: 12.5px; text-align: center; padding: 7px 16px; }
+  .bar b { color: #fff; }
+
+  .hero { position: relative; height: calc(100svh - 32px); min-height: 640px; overflow: hidden; }
+  .nav { position: absolute; z-index: 6; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 24px clamp(20px, 4vw, 60px); font-weight: 600; pointer-events: none; }
+  .nav > * { pointer-events: auto; }
+  .nav .logo { font-family: Gloock, serif; font-size: 27px; font-weight: 400; }
+  .nav nav { display: flex; gap: 30px; align-items: center; }
+  .pill { display: inline-block; background: var(--ink); color: var(--bg); padding: 14px 24px; border-radius: 4px; font-weight: 600; transition: background 1s var(--ease), color .6s, transform .25s; }
+  .pill:hover { transform: translateY(-3px); }
+
+  .name { position: absolute; z-index: 1; left: clamp(16px, 3.4vw, 54px); top: 15%; font-family: Gloock, serif; font-size: min(17vw, 38vh); line-height: .95; letter-spacing: -.035em; white-space: nowrap; pointer-events: none; }
+  .name span { display: inline-block; animation: up .8s var(--ease) both; }
+  @keyframes up { from { transform: translateY(40%); opacity: 0; } }
+
+  .head { position: absolute; z-index: 3; top: 3%; left: 57.5%; height: min(112%, 62vw); aspect-ratio: 888 / 1400; transform: translateX(-50%); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .28)); }
+  .head img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  #base { -webkit-mask-image: linear-gradient(transparent calc(var(--p) * 1% - 3%), #000 calc(var(--p) * 1% - 2.9%)); mask-image: linear-gradient(transparent calc(var(--p) * 1% - 3%), #000 calc(var(--p) * 1% - 2.9%)); }
+  #over { -webkit-mask-image: linear-gradient(#000 calc(var(--p) * 1% - 3%), transparent calc(var(--p) * 1% + 1%)); mask-image: linear-gradient(#000 calc(var(--p) * 1% - 3%), transparent calc(var(--p) * 1% + 1%)); }
+  .comb { position: absolute; z-index: 4; left: -9%; width: 118%; top: calc(var(--p) * 1%); transform: translateY(-34px); cursor: grab; color: var(--ink); transition: color .6s; touch-action: none; }
+  .comb:active { cursor: grabbing; }
+  .comb svg { display: block; width: 100%; height: 58px; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .3)); }
+  .comb em { position: absolute; left: 50%; top: 3px; transform: translateX(-50%); font-style: normal; font-size: 12px; font-weight: 600; color: var(--bg); white-space: nowrap; pointer-events: none; }
+
+  .intro { position: absolute; z-index: 5; left: clamp(20px, 4vw, 60px); bottom: clamp(26px, 6vh, 64px); width: min(370px, 30vw); }
+  .intro h1 { font-family: Gloock, serif; font-weight: 400; font-size: clamp(30px, 3vw, 46px); line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+  .intro p { margin: 14px 0 22px; line-height: 1.55; font-size: 17px; min-height: 79px; }
+
+  .locks { position: absolute; z-index: 5; right: clamp(16px, 3.4vw, 54px); top: 0; display: flex; gap: 8px; }
+  .lock { position: relative; width: 38px; height: 210px; margin-top: 96px; border-radius: 4px 4px 19px 19px / 4px 4px 60px 60px; background: center 46% / 520px auto; box-shadow: 0 12px 18px -8px rgba(0, 0, 0, .5); transition: height .5s var(--ease); }
+  .lock:hover { height: 236px; }
+  .lock[aria-pressed=true] { height: 290px; }
+  .lock i { position: absolute; left: 50%; top: 9px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--bg); }
+  .lock span { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+  .lock:hover span, .lock[aria-pressed=true] span { opacity: 1; }
+
+  section { padding: clamp(70px, 11vh, 130px) clamp(20px, 4vw, 60px); }
+  h2 { font-family: Gloock, serif; font-weight: 400; font-size: clamp(42px, 6.4vw, 100px); line-height: .98; letter-spacing: -.03em; }
+  .list { margin-top: 46px; border-top: 2px solid var(--ink); }
+  .list button { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 30px; align-items: baseline; text-align: left; padding: 20px 4px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); transition: padding .35s var(--ease), background .35s, color .35s; }
+  .list b { font-family: Gloock, serif; font-weight: 400; font-size: clamp(25px, 3.1vw, 46px); }
+  .list button:hover, .list button[aria-pressed=true] { background: var(--ink); color: var(--bg); padding-inline: 22px; }
+  .list small { font-size: 15px; } .list strong { font-size: 18px; min-width: 76px; text-align: right; }
+  .book { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: var(--ink); color: var(--bg); transition: background 1.1s var(--ease), color .6s; }
+  .book :focus-visible { outline-color: var(--bg); }
+  .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; }
+  .times h3 { grid-column: 1 / -1; font-size: 16px; margin-top: 10px; }
+  .times button { padding: 17px 8px; border: 1.5px solid color-mix(in srgb, var(--bg) 50%, transparent); border-radius: 4px; font-weight: 600; font-size: 18px; transition: background .2s, color .2s; }
+  .times button:hover, .times button[aria-pressed=true] { background: var(--bg); color: var(--ink); }
+  .sum { margin-top: 26px; font-size: 19px; line-height: 1.5; max-width: 30ch; min-height: 90px; }
+  .go { background: var(--bg); color: var(--ink); }
+  footer { background: #17110e; color: #d9ccc2; padding: 30px clamp(20px, 4vw, 60px); display: flex; gap: 14px 40px; flex-wrap: wrap; justify-content: space-between; font-size: 14px; line-height: 1.6; }
+  footer a { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .bar span { display: none; } /* the footer credits the photo too */
+    .nav nav a:not(.pill) { display: none; } .nav { padding-top: 16px; } .pill { padding: 12px 18px; }
+    .hero { min-height: 690px; }
+    .name { top: 76px; font-size: min(25vw, 124px); }
+    .head { left: 50%; top: 172px; height: min(calc(100% - 356px), 150vw); }
+    .comb { left: -6%; width: 112%; }
+    .intro { left: 20px; right: 20px; width: auto; bottom: 90px; }
+    .intro h1 { font-size: 27px; } .intro p, .intro .pill { display: none; }
+    .locks { top: auto; bottom: 18px; left: 20px; right: 20px; gap: 10px; }
+    .lock, .lock:hover, .lock[aria-pressed=true] { margin: 0; flex: 1; width: auto; height: 52px; border-radius: 4px; }
+    .lock[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--ink); }
+    .lock span, .lock i { display: none; }
+    .book { grid-template-columns: 1fr; }
+    .list button { grid-template-columns: 1fr auto; gap: 4px 16px; } .list small { grid-row: 2; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><b>Exempelsida av Svara-Direkt</b> · Salong Sax är påhittad<span> · Foto från Pexels</span></div>
+<main>
+  <div class="hero" id="hero">
+    <header class="nav"><a class="logo" href="#hero">Salong Sax</a><nav aria-label="Huvudmeny"><a class="pill" href="#boka">Boka tid</a></nav></header>
+    <div class="name" id="name" aria-hidden="true"></div>
+    <div class="head" id="head" style="--p:100">
+      <img id="base" src="espresso.webp" alt=""><img id="over" src="koppar.webp" alt="Långt vågigt hår sett bakifrån">
+      <div class="comb" id="comb" role="slider" tabindex="0" aria-label="Dra kammen för att jämföra färgerna" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <svg viewBox="0 0 600 58" preserveAspectRatio="none" aria-hidden="true"><path id="teeth" fill="currentColor"/></svg><em>Dra kammen ↕</em>
+      </div>
+    </div>
+    <div class="intro"><h1>Prova färgen innan du sätter dig i stolen.</h1><p id="desc"></p><a class="pill" href="#pris">Se priser</a></div>
+    <div class="locks" id="locks" role="group" aria-label="Välj hårfärg"></div>
+  </div>
+
+  <section id="pris"><h2>Vad ska vi göra?</h2><div class="list" id="list"></div></section>
+
+  <section class="book" id="boka">
+    <div><h2>Ta en ledig tid.</h2><p class="sum" id="sum" aria-live="polite"></p><button class="pill go" id="go">Boka tiden</button></div>
+    <div class="times" id="times"></div>
+  </section>
+</main>
+<footer><span>Salong Sax, Exempelgatan 2. Salongen, priserna och tiderna är påhittade.</span><span>Exempelsida av Svara-Direkt. Foto: <a href="https://www.pexels.com/photo/41062003/" rel="noopener">Pexels</a>, hårfärgerna har vi gjort i datorn.</span></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const shades = [
+  { id: 'koppar', name: 'Koppar', bg: '#f6dccb', ink: '#43170a', d: 'Varm och klar. Syns redan från andra sidan gatan.' },
+  { id: 'korsbar', name: 'Körsbär', bg: '#f3b6c1', ink: '#48061a', d: 'Djupt röd med en kall ton. Snyggast när solen ligger på.' },
+  { id: 'silver', name: 'Silver', bg: '#272c66', ink: '#eef0ff', d: 'Kall och ljus. Kräver blekning först, så räkna med en lång förmiddag.' },
+  { id: 'honung', name: 'Honung', bg: '#17443d', ink: '#fbeac4', d: 'Mjuka, ljusa slingor som växer ut utan en skarp kant.' },
+  { id: 'rose', name: 'Rosé', bg: '#6e1830', ink: '#ffe2e8', d: 'Dämpad rosa som bleknar vackert mellan besöken.' },
+  { id: 'espresso', name: 'Espresso', bg: '#dcb691', ink: '#26140c', d: 'Mörk, blank och lättskött. Vår snällaste färg mot håret.' },
+];
+const head = $('#head'), comb = $('#comb'), base = $('#base'), over = $('#over');
+let cur = 0, p = 100, raf = 0;
+
+let t = 'M8 0H592Q600 0 600 8V22H0V8Q0 0 8 0Z';
+for (let x = 4; x < 594; x += 9) t += `M${x} 20h4.6l-1 36q-1.3 3 -2.6 0Z`;
+$('#teeth').setAttribute('d', t);
+
+const setP = v => { p = Math.min(100, Math.max(0, v)); head.style.setProperty('--p', p); comb.setAttribute('aria-valuenow', Math.round(p)); };
+// The name always fits beside the hair, or across the screen on phones
+function fit() {
+  const n = $('#name'), phone = innerWidth <= 900; n.style.fontSize = '100px';
+  const room = phone ? innerWidth - 32 : head.offsetLeft - head.offsetWidth / 2 - n.offsetLeft + head.offsetWidth * .07;
+  n.style.fontSize = Math.min(room / n.firstChild.offsetWidth * 100, phone ? 112 : innerHeight * .36) + 'px';
+}
+document.fonts.ready.then(fit); addEventListener('resize', fit);
+function theme(s) {
+  document.documentElement.style.setProperty('--bg', s.bg); document.documentElement.style.setProperty('--ink', s.ink);
+  $('#name').innerHTML = `<span>${s.name}</span>`; fit(); $('#desc').textContent = s.d;
+  document.querySelectorAll('.lock').forEach((l, i) => l.setAttribute('aria-pressed', i === cur));
+}
+function pick(i) {
+  if (i === cur) return;
+  cancelAnimationFrame(raf);
+  if (p > 50) base.src = over.src; // the colour that fills most of the hair stays underneath
+  over.src = shades[i].id + '.webp'; cur = i; setP(0); theme(shades[i]);
+  // On wide screens the hair runs past the bottom edge, so the comb stops where it can still be grabbed
+  const end = Math.min(100, ($('#hero').offsetHeight - head.offsetTop - 34) / head.offsetHeight * 100), start = performance.now();
+  const step = now => { const k = Math.min(1, Math.max(0, now - start) / 1500); setP(end * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)); if (k < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+$('#locks').innerHTML = shades.map((s, i) => `<button class="lock" data-i="${i}" aria-label="${s.name}" style="background-image:url(${s.id}.webp)"><i></i><span>${s.name}</span></button>`).join('');
+$('#locks').onclick = e => { const b = e.target.closest('button'); if (b) { stop(); pick(+b.dataset.i); } };
+theme(shades[0]);
+setP(Math.min(100, ($('#hero').offsetHeight - head.offsetTop - 34) / head.offsetHeight * 100));
+
+// Drag the comb to compare the new colour with the one before
+let grab = null;
+const at = e => (e.clientY - head.getBoundingClientRect().top) / head.offsetHeight * 100;
+comb.onpointerdown = e => { stop(); cancelAnimationFrame(raf); grab = at(e) - p; comb.setPointerCapture(e.pointerId); };
+comb.onpointermove = e => { if (grab !== null) setP(at(e) - grab); };
+comb.onpointerup = comb.onpointercancel = () => { grab = null; };
+comb.onkeydown = e => { const d = { ArrowUp: -5, ArrowLeft: -5, ArrowDown: 5, ArrowRight: 5 }[e.key]; if (d) { e.preventDefault(); stop(); cancelAnimationFrame(raf); setP(p + d); } };
+
+// Changes colour by itself until the visitor takes over
+const timer = setInterval(() => { if (!document.hidden && scrollY < innerHeight * .6) pick((cur + 1) % shades.length); }, 4200);
+function stop() { clearInterval(timer); }
+
+// Booking
+const jobs = [['Färg och klipp', '2 tim 30 min', '1 890 kr'], ['Klippning', '45 min', '595 kr'], ['Slingor', '2 tim', '1 690 kr'], ['Toning', '1 tim', '790 kr'], ['Uppsättning', '1 tim', '895 kr']];
+let job = jobs[0], time = null;
+$('#list').innerHTML = jobs.map((j, i) => `<button data-i="${i}" aria-pressed="${!i}"><b>${j[0]}</b><small>${j[1]}</small><strong>${j[2]}</strong></button>`).join('');
+$('#times').innerHTML = [['I morgon', '09.00', '11.30', '14.30'], ['Om två dagar', '10.00', '13.00', '16.30'], ['Om tre dagar', '09.30', '12.00', '15.00']].map(([d, ...h]) => `<h3>${d}</h3>` + h.map(x => `<button data-t="${d.toLowerCase()} kl. ${x}" aria-pressed="false">${x}</button>`).join('')).join('');
+const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+const sum = () => { $('#sum').textContent = `${job[0]}, ${job[2]}. ` + (time ? `Du har valt ${time}.` : 'Välj en tid som passar.'); };
+$('#list').onclick = e => { const b = e.target.closest('button'); if (!b) return; stop(); job = jobs[b.dataset.i]; press($('#list'), b); sum(); $('#boka').scrollIntoView(); };
+$('#times').onclick = e => { const b = e.target.closest('button'); if (!b) return; time = b.dataset.t; press($('#times'), b); sum(); };
+$('#go').onclick = () => { $('#sum').textContent = time ? 'Tack! Det här är en exempelsida, så inget bokas på riktigt.' : 'Välj en tid först.'; };
+sum();
+</script>
+</body>
+</html>

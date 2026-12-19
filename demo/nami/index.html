@@ -312,6 +312,8 @@ const words = [word, document.querySelector('#wordLine')];
 function setWord(d) {
   const chars = [...d.word].map((c, i) => `<span class="ch" style="transition-delay:${i * 45}ms">${c}</span>`).join('');
   words.forEach(w => { w.innerHTML = `<span class="row">${chars}</span>`; w.classList.remove('in', 'out'); });
+  // Long words such as OMAKASE shrink to fit narrow screens
+  words.forEach(w => { w.style.fontSize = ''; const wide = w.firstChild.scrollWidth, max = innerWidth * .94; if (wide > max) w.style.fontSize = parseFloat(getComputedStyle(w).fontSize) * max / wide + 'px'; });
   requestAnimationFrame(() => requestAnimationFrame(() => words.forEach(w => w.classList.add('in'))));
 }
 

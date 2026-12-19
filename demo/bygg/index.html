@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekbacken Bygg – exempelsida av Svara-Direkt</title>
+<meta name="description" content="Exempelsida gjord av Svara-Direkt. Ekbacken Bygg är en påhittad byggfirma.">
+<meta name="robots" content="noindex">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  :root { --blue: #123f9c; --line: #dbe8ff; --wood: #e2873a; --ink: #14202b; --paper: #f2efe8; --mono: "DM Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Archivo, system-ui, sans-serif; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+  .bar { background: #0b1524; color: #cfd8e6; font-size: 12.5px; text-align: center; padding: 7px 16px; } .bar b { color: #fff; }
+
+  .track { height: 480vh; position: relative; }
+  .embed .track { height: auto; }
+  .site { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; background: var(--blue); color: #fff; }
+  .grid { position: absolute; inset: 0; background: linear-gradient(rgba(219, 232, 255, .13) 1px, transparent 1px) 0 0 / 100% 28px, linear-gradient(90deg, rgba(219, 232, 255, .13) 1px, transparent 1px) 0 0 / 28px 100%, linear-gradient(rgba(219, 232, 255, .2) 1px, transparent 1px) 0 0 / 100% 140px, linear-gradient(90deg, rgba(219, 232, 255, .2) 1px, transparent 1px) 0 0 / 140px 100%; }
+  .ground { position: absolute; inset: 0; background: #22302a; opacity: 0; }
+  .house { position: absolute; right: 5vw; bottom: 0; height: 100%; aspect-ratio: 1600 / 2134; }
+  .house > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #done { opacity: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent); }
+  #draw { fill: none; stroke: var(--line); stroke-width: 5; stroke-linejoin: round; }
+  #draw .thin { stroke-width: 2.5; opacity: .75; } #draw text { fill: var(--line); stroke: none; font: 500 34px var(--mono); }
+  #wallLine { position: absolute; left: -3%; right: -3%; width: auto; height: 0; border-top: 3px dashed #fff; inset: auto -3%; opacity: 0; }
+
+  .nav { position: absolute; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 24px clamp(20px, 4vw, 60px); }
+  .logo, .nav .btn { white-space: nowrap; }
+  .logo { font-weight: 800; font-stretch: 120%; font-size: 20px; letter-spacing: -.01em; }
+  .btn { background: var(--wood); color: #1b1006; font-weight: 700; padding: 14px 22px; transition: transform .2s, background .2s; } .btn:hover { transform: translateY(-3px); background: #f39a4d; }
+  .copy { position: absolute; z-index: 3; left: clamp(20px, 4vw, 60px); bottom: 17vh; width: min(46vw, 720px); }
+  .copy > div { position: absolute; left: 0; bottom: 0; opacity: 0; transform: translateY(26px); transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+  .copy > .on { opacity: 1; transform: none; }
+  .copy h1, .copy h2 { font-weight: 800; font-stretch: 112%; font-size: clamp(44px, 6.5vw, 108px); line-height: .92; letter-spacing: -.045em; }
+  .copy p { text-wrap: pretty; margin-top: 20px; font-size: 19px; line-height: 1.5; max-width: 38ch; }
+  .steps { position: absolute; z-index: 4; left: clamp(20px, 4vw, 60px); bottom: 5vh; display: flex; gap: 8px; font: 500 14px var(--mono); }
+  .steps button { padding: 9px 14px; border: 1px solid rgba(255, 255, 255, .5); transition: background .3s, color .3s; } .steps button.on { background: #fff; color: var(--ink); }
+
+  section { padding: clamp(70px, 11vh, 130px) clamp(20px, 4vw, 60px); }
+  .big { font-weight: 800; font-stretch: 112%; font-size: clamp(40px, 5.6vw, 88px); line-height: .95; letter-spacing: -.04em; max-width: 13ch; }
+  .stamp { margin-top: 48px; border: 2px solid var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; }
+  .stamp > * { padding: 24px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); } .stamp > *:nth-child(3n) { border-right: 0; } .stamp > *:nth-child(n + 4) { border-bottom: 0; }
+  .stamp svg { width: 100%; height: 170px; stroke: var(--blue); fill: none; stroke-width: 2.4; stroke-linejoin: round; } .stamp svg .h { stroke: var(--wood); stroke-width: 4; }
+  .stamp h3 { font-size: 27px; font-weight: 700; letter-spacing: -.02em; margin: 14px 0 6px; } .stamp p { line-height: 1.5; font-size: 17px; }
+  .stamp dt { font: 500 13px var(--mono); color: var(--blue); } .stamp dd { font-size: 20px; font-weight: 600; margin-top: 6px; line-height: 1.35; }
+  .ask { background: var(--wood); color: #1b1006; display: flex; flex-wrap: wrap; gap: 34px; justify-content: space-between; align-items: end; } .ask .btn { background: #14202b; color: #fff; font-size: 19px; padding: 20px 30px; } .ask p { margin-top: 18px; font-size: 19px; max-width: 40ch; line-height: 1.5; } .ask :focus-visible { outline-color: #14202b; }
+  footer { background: #0b1524; color: #b9c5d6; padding: 30px clamp(20px, 4vw, 60px); display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; font-size: 14px; line-height: 1.6; } footer a { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .bar span { display: none; } /* the footer credits the photo too */
+    .nav { padding-top: 16px; } .logo { font-size: 17px; } .nav .btn { font-size: 14px; padding: 12px 14px; }
+    #done { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 90%, transparent); }
+    .house { right: 50%; transform: translateX(50%); top: 84px; bottom: auto; height: min(60svh, 122vw); }
+    .copy { bottom: 112px; right: 20px; width: auto; } .copy h1, .copy h2 { font-size: 43px; } .copy p { font-size: 16.5px; margin-top: 10px; }
+    .site::after { content: ""; position: absolute; z-index: 2; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, var(--foot, #123f9c) 42%); pointer-events: none; }
+    .steps { right: 20px; bottom: 50px; gap: 6px; font-size: 13px; } .steps button { flex: 1; padding: 10px 4px; }
+    .stamp { grid-template-columns: 1fr; } .stamp > *, .stamp > *:nth-child(n + 4) { border-right: 0; border-bottom: 1px solid var(--ink); } .stamp > *:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 390px) { .logo { font-size: 15px; } .nav .btn { font-size: 13px; padding: 11px 10px; } .copy h1, .copy h2 { font-size: 37px; } }
+</style>
+</head>
+<body>
+<div class="bar"><b>Exempelsida av Svara-Direkt</b> · Ekbacken Bygg är påhittat<span> · Foto från Pexels</span></div>
+<main>
+  <div class="track" id="track"><div class="site" id="site">
+    <div class="grid" id="grid"></div><div class="ground" id="ground"></div>
+    <div class="house">
+      <img id="done" src="klart.webp" alt="Ett färdigt trähus med sadeltak bland tallar">
+      <svg id="draw" viewBox="0 0 1600 2134" aria-hidden="true"></svg>
+      <svg id="frame" viewBox="0 0 1600 2134" aria-hidden="true"></svg>
+      <img id="wall" src="hus.webp" alt="">
+      <div id="wallLine"></div>
+    </div>
+    <header class="nav"><a class="logo" href="#track">Ekbacken Bygg</a><a class="btn" href="#kontakt">Berätta om ditt projekt</a></header>
+    <div class="copy" id="copy">
+      <div class="on"><h1>Vi börjar med ett streck.</h1><p>Skrolla och bygg huset, från ritning till nyckel.</p></div>
+      <div><h2>Sen reser vi stommen.</h2><p>Nu går det att gå runt i rummen. Vill du flytta en vägg är det här rätt dag att säga till.</p></div>
+      <div><h2>Panel, tak och fönster.</h2><p>Huset blir tätt, och det vi gör inomhus slipper vänta på vädret.</p></div>
+      <div><h2>Varsågod. Här är nyckeln.</h2><p>Vi går igenom huset tillsammans innan du flyttar in.</p></div>
+    </div>
+    <div class="steps" id="steps"><button class="on">Ritning</button><button>Stomme</button><button>Fasad</button><button>Klart</button></div>
+  </div></div>
+
+  <section>
+    <h2 class="big">Vad ska vi bygga åt dig?</h2>
+    <div class="stamp">
+      <div><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M20 150V80L90 30l70 50v70zM70 150v-45h38v45"/><path class="h" d="M160 150V96h116v54zM160 96l12-14h92l12 14M190 112h56v22h-56z"/></svg><h3>Tillbyggnad</h3><p>Ett rum till, eller ett helt våningsplan. Vi ritar så att det ser ut att alltid ha funnits där.</p></div>
+      <div><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M30 150V30h240v120zM30 90h100M170 90h100M150 150v-34"/><path class="h" d="M130 90a40 40 0 0 1 40-40M170 90V50M150 116V30"/></svg><h3>Renovering</h3><p>Kök, badrum eller hela huset. Du får en tidplan vecka för vecka.</p></div>
+      <div><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M30 92V30h90v62M60 92V52h30v40"/><path class="h" d="M20 92h260v14H20zM40 106v44M110 106v44M190 106v44M262 106v44M262 92V56H140v36M170 92V56M201 92V56M232 92V56"/></svg><h3>Altan och tak</h3><p>Trall som torkar upp snabbt, och tak som klarar snön.</p></div>
+      <dl><dt>Ritad av</dt><dd>Ekbacken Bygg</dd></dl><dl><dt>Plats</dt><dd>Exempelvägen 4</dd></dl><dl><dt>Skala</dt><dd>1:1, när vi är klara</dd></dl>
+    </div>
+  </section>
+
+  <section class="ask" id="kontakt"><div><h2 class="big">Har du en skiss på en servett?</h2><p id="msg" aria-live="polite">Det räcker långt. Skicka en bild så hör vi av oss med frågor och en första tanke.</p></div><button class="btn" id="send">Skicka en skiss</button></section>
+</main>
+<footer><span>Ekbacken Bygg är en påhittad firma.</span><span>Exempelsida av Svara-Direkt. Foto: <a href="https://www.pexels.com/photo/31900412/" rel="noopener">Pexels</a></span></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+// The drawing is traced from the photo, in the photo's own pixels
+const L = [
+  'M143 640L793 88L1440 640', 'M143 640L143 700L285 682L793 232L1310 682L1450 790L1440 640', 'M285 682L355 785L793 430L1235 785L1310 682',
+  'M140 785L118 1060L112 1782', 'M1450 790L1440 1000L1395 1780', 'M285 682L205 1782M1325 690L1390 1780', 'M355 785L290 1725M1235 785L1320 1725',
+  'M462 835L728 592V952H462ZM480 845L715 632V948', 'M895 660L1085 835V952H895ZM910 700L1068 845V948', 'M462 952H728V1190H456Z', 'M830 955L1350 952V1092H830L815 1140V1018Z',
+  'M456 1200H728V1718H440Z M456 1270H728', 'M905 1188H1108L1128 1718H915Z M930 1225H1085L1098 1690H935Z', 'M205 1782L290 1725H1320L1395 1780', 'M0 1880L205 1782H895L915 1890H0Z M0 1890V2000H915V1890', 'M895 1800H1410V1838H910M910 1842H1440V1918H915',
+];
+const thin = [];
+for (let x = 395; x < 1230; x += 46) if ((x < 440 || x > 735) && (x < 890 || x > 1100)) { const top = x < 793 ? 785 - (x - 355) * .81 : 430 + (x - 793) * .803; thin.push(`M${x} ${top + 10}V1720`); }
+thin.push('M280 525L330 590M410 415L460 480M540 303L590 368M670 193L720 258M915 193L868 258M1045 303L998 368M1175 415L1128 480M1305 525L1258 590');
+const dims = 'M143 2060H1440M143 2035V2085M1440 2035V2085M1530 88V1918M1505 88H1555M1505 1918H1555';
+$('#draw').innerHTML = L.map(d => `<path d="${d}" pathLength="1"/>`).join('') + thin.map(d => `<path class="thin" d="${d}" pathLength="1"/>`).join('') + `<path class="thin" d="${dims}" pathLength="1"/><text x="730" y="2045">7 200</text><text transform="translate(1515 1060) rotate(-90)">10 150</text>`;
+const lines = [...document.querySelectorAll('#draw path')], labels = [...document.querySelectorAll('#draw text')];
+
+// Timber frame: posts first, then beams, then rafters
+const beam = (a, b, w) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), n = [-dy / l * w / 2, dx / l * w / 2], q = (p, s) => `${p[0] + n[0] * s} ${p[1] + n[1] * s}`; return { a, b, svg: `<g><path d="M${q(a, 1)}L${q(b, 1)}L${q(b, -1)}L${q(a, -1)}Z" fill="#e9bd80" stroke="#a66a2c" stroke-width="3"/><path d="M${q(a, .45)}L${q(b, .45)}" stroke="#f7dcae" stroke-width="${w * .22}"/></g>` }; };
+const roof = x => x < 793 ? 785 - (x - 355) * .81 : 430 + (x - 793) * .803;
+const B = [beam([150, 1775], [1400, 1775], 44)];
+for (const x of [290, 370, 450, 740, 885, 1125, 1215, 1310]) B.push(beam([x, 1755], [x, Math.max(roof(x), 470)], 34));
+for (const x of [530, 595, 660]) B.push(beam([x, 960], [x, roof(x)], 30)); for (const x of [960, 1040]) B.push(beam([x, 940], [x, roof(x)], 30));
+B.push(beam([285, 1190], [740, 1190], 38), beam([885, 1180], [1310, 1180], 38), beam([280, 955], [1320, 955], 44), beam([143, 1765], [143, 660], 40), beam([1430, 1765], [1430, 660], 40));
+for (const o of [0, 70, 140]) B.push(beam([143 + o * .9, 640 + o * .75], [793, 88 + o * 1.15], 36), beam([1440 - o * .9, 640 + o * .75], [793, 88 + o * 1.15], 36));
+B.push(beam([793, 88], [793, 960], 40));
+$('#frame').innerHTML = B.map(b => b.svg).join('');
+const beams = [...$('#frame').children];
+
+const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), ease = k => 1 - (1 - k) ** 3;
+const mix = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k))})`;
+// p runs 0 to 1: drawing, frame, cladding, finished
+function build(p) {
+  const d = cl(p, -.02, .2);
+  lines.forEach((l, i) => { const k = cl(d * 1.6, i / lines.length * .9, i / lines.length * .9 + .6); l.style.strokeDasharray = 1; l.style.strokeDashoffset = 1 - k; l.style.visibility = k ? 'visible' : 'hidden'; });
+  labels.forEach(t => { t.style.opacity = cl(d, .85, 1); });
+  beams.forEach((b, i) => { const s = .25 + i / beams.length * .2, k = ease(cl(p, s, s + .06)); b.style.opacity = k; b.style.transform = `translateY(${(1 - k) * -190}px)`; });
+  const w = cl(p, .52, .76), top = 95 - w * 91.5;
+  $('#wall').style.clipPath = `inset(${w >= 1 ? 0 : w ? top : 100}% 0 0 0)`;
+  $('#wallLine').style.top = top + '%'; $('#wallLine').style.opacity = w > 0 && w < 1 ? 1 : 0;
+  const c = cl(p, .78, .93), g = cl(p, .22, .5);
+  $('#done').style.opacity = c; $('#wall').style.opacity = c === 1 ? 0 : 1; $('#draw').style.opacity = 1 - Math.max(cl(p, .5, .72) * .7, c); $('#frame').style.opacity = w >= 1 ? 0 : 1;
+  const bg = c ? mix([60, 92, 104], [30, 44, 39], c) : mix([18, 63, 156], [60, 92, 104], g);
+  $('#site').style.background = bg; $('#site').style.setProperty('--foot', bg); $('#grid').style.opacity = 1 - c;
+  const s = p < .23 ? 0 : p < .5 ? 1 : p < .77 ? 2 : 3;
+  [...$('#copy').children].forEach((x, i) => x.classList.toggle('on', i === s)); [...$('#steps').children].forEach((x, i) => x.classList.toggle('on', i === s));
+}
+
+const track = $('#track'), site = $('#site'), stops = [.2, .47, .74, 1];
+if (self !== top) {
+  // Shown inside another page: nobody can scroll here, so it builds itself in a loop
+  document.documentElement.classList.add('embed');
+  const t0 = performance.now(); (function loop(now) { build(Math.min(1, ((now - t0) / 1000 % 14) / 10.5)); requestAnimationFrame(loop); })(t0);
+} else {
+  const room = () => track.offsetHeight - site.offsetHeight;
+  // The drawing draws itself on arrival, then scrolling takes over
+  let intro = 0, raf = 0, shown = 0;
+  const goal = () => Math.max(intro, Math.min(1, Math.max(0, (scrollY - track.offsetTop) / room() * .82 + .18)) * (scrollY > track.offsetTop ? 1 : 0));
+  const run = () => { const g = goal(); shown += (g - shown) * .16; if (Math.abs(g - shown) < .0005) shown = g; build(shown); raf = shown !== g || intro < .18 ? requestAnimationFrame(run) : 0; };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(run); };
+  const t0 = performance.now(); (function draw(now) { intro = Math.min(.18, Math.max(0, now - t0) / 2200 * .18); if (intro < .18) requestAnimationFrame(draw); kick(); })(t0);
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
+  [...$('#steps').children].forEach((b, i) => { b.onclick = () => scrollTo({ top: i ? track.offsetTop + (stops[i] - .18) / .82 * room() : 0, behavior: 'smooth' }); });
+}
+$('#send').onclick = () => { $('#msg').textContent = 'Tack! Det här är en exempelsida, så inget skickas på riktigt.'; };
+document.querySelector('a[href="#kontakt"]').onclick = e => { e.preventDefault(); $('#kontakt').scrollIntoView({ behavior: 'smooth' }); };
+</script>
+</body>
+</html>
