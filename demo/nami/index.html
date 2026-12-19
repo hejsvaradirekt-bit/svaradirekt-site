@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nami Sushibar – exempelsida av Svara-Direkt</title>
+<meta name="description" content="Exempelsida gjord av Svara-Direkt. Nami är en påhittad restaurang.">
+<meta name="robots" content="noindex">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E8552B;
+    --deep: #9E2E12;
+    --ink: #fff;
+    --cream: #FBF4EA;
+    --char: #17130F;
+    --ease: cubic-bezier(.7, 0, .2, 1);
+    --spring: cubic-bezier(.2, .9, .25, 1.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, system-ui, sans-serif; background: var(--cream); color: var(--char); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+
+  /* Demo bar */
+  .demo-bar { background: var(--char); color: #f3e9dc; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: .02em; }
+  .demo-bar b { color: #fff; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 56px); color: #fff; transition: padding .4s var(--ease), background .7s, backdrop-filter .4s, box-shadow .4s; }
+  .nav.small { padding-top: 12px; padding-bottom: 12px; background: color-mix(in srgb, var(--deep) 55%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.12); }
+  .nav.light { color: var(--char); background: color-mix(in srgb, var(--cream) 80%, transparent); }
+  .logo { display: flex; align-items: baseline; gap: 10px; font-family: Anton, sans-serif; font-size: 28px; letter-spacing: .06em; }
+  .logo small { font-family: Figtree, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .25em; opacity: .75; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a.lnk { position: relative; padding: 9px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; overflow: hidden; isolation: isolate; }
+  .nav-links a.lnk::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .14; border-radius: inherit; transform: scale(.4); opacity: 0; transition: transform .35s var(--spring), opacity .25s; z-index: -1; }
+  .nav-links a.lnk:hover::before { transform: scale(1); opacity: .14; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; background: #fff; color: var(--deep); transition: background .7s, color .7s, box-shadow .3s; will-change: transform; }
+  .btn:hover { box-shadow: 0 14px 30px -10px rgba(0,0,0,.45); }
+  .btn .arrow { transition: transform .3s var(--spring); }
+  .btn:hover .arrow { transform: translateX(4px) rotate(-8deg); }
+  .nav .btn { padding: 11px 20px; margin-left: 8px; }
+  .nav.light .btn { background: var(--char); color: #fff; }
+
+  /* Hero stage */
+  .stage { position: relative; height: calc(100svh - 34px); min-height: 640px; margin-top: -78px; padding-top: 78px; background: var(--bg); color: #fff; overflow: hidden; touch-action: pan-y; user-select: none; }
+  .wipe { position: absolute; inset: 0; z-index: 0; clip-path: circle(0% at var(--wx, 60%) var(--wy, 50%)); pointer-events: none; }
+  .grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .glow { position: absolute; z-index: 1; width: 70vmax; height: 70vmax; left: 62%; top: 52%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent); pointer-events: none; }
+
+  .word { position: absolute; z-index: 2; left: 0; right: 0; top: 34%; transform: translateY(-50%); text-align: center; font-family: Anton, sans-serif; font-size: min(24vw, 37vh, 380px); line-height: .9; letter-spacing: -.01em; white-space: nowrap; pointer-events: none; }
+  .word .row { display: inline-flex; overflow: hidden; padding: 0 .02em; }
+  .word .ch { display: inline-block; transform: translateY(105%); transition: transform .8s var(--ease); }
+  .word.in .ch { transform: none; }
+  .word.out .ch { transform: translateY(-105%); transition-duration: .5s; }
+  .word.fill { color: rgba(255,255,255,.96); }
+  .word.line { z-index: 5; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.75); }
+
+  .plate-wrap { position: absolute; z-index: 4; left: 60%; top: 54%; width: min(46vw, 64vh, 620px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+  .plate { position: absolute; inset: 0; transition: transform 1s var(--ease), opacity .8s; }
+  .plate::before { content: ""; position: absolute; inset: 1%; border-radius: 50%; box-shadow: 0 50px 80px -20px rgba(0,0,0,.55), 0 20px 40px -10px rgba(0,0,0,.4); }
+  .plate .disc { position: absolute; inset: 0; background: center / 100% 100% no-repeat; animation: spin 70s linear infinite; }
+  .plate .rim { position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.35); animation: spin 40s linear infinite reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .floats { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .bit { position: absolute; width: var(--s); aspect-ratio: 1; filter: drop-shadow(0 16px 14px rgba(0,0,0,.38)); transition: transform 1s var(--spring), opacity .6s; }
+  .bit > i { position: absolute; inset: 0; background: var(--img) center / contain no-repeat; rotate: var(--r, 0deg); animation: bob var(--d, 6s) ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(-10px) rotate(-6deg); } to { transform: translateY(12px) rotate(8deg); } }
+  .floats.hide .bit { opacity: 0; transform: scale(.3) !important; }
+
+  .info { position: absolute; z-index: 6; left: clamp(18px, 5vw, 72px); bottom: 150px; width: min(420px, 36vw); }
+  .info .kicker { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+  .info .kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+  .info h1 { font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 66px); line-height: 1; margin: 14px 0 12px; }
+  .info p { font-size: 17px; line-height: 1.5; opacity: .92; }
+  .info .row { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
+  .info .price { font-family: Anton, sans-serif; font-size: 30px; }
+  .info .swap { transition: opacity .45s, transform .6s var(--ease); }
+  .info.out .swap { opacity: 0; transform: translateY(14px); }
+
+  .counter { position: absolute; z-index: 6; right: clamp(18px, 4vw, 56px); bottom: 244px; text-align: right; font-weight: 700; letter-spacing: .1em; }
+  .counter .n { font-family: Anton, sans-serif; font-size: 56px; line-height: 1; letter-spacing: 0; }
+  .counter .jp { display: block; margin-top: 6px; font-size: 15px; opacity: .8; letter-spacing: .3em; }
+
+  .ctrls { position: absolute; z-index: 7; right: clamp(18px, 4vw, 56px); bottom: 160px; display: flex; gap: 12px; }
+  .round { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.6); transition: background .3s, color .3s, border-color .3s; will-change: transform; }
+  .round:hover { background: #fff; color: var(--deep); border-color: #fff; }
+  .round svg { width: 22px; height: 22px; }
+
+  .belt { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; height: 118px; display: flex; align-items: center; overflow: hidden; background: color-mix(in srgb, var(--deep) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.15); transition: background .7s; }
+  .belt-track { display: flex; gap: 26px; padding-left: 26px; animation: belt 38s linear infinite; }
+  .belt:hover .belt-track { animation-play-state: paused; }
+  @keyframes belt { to { transform: translateX(-50%); } }
+  .belt button { flex: none; display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); transition: background .3s, transform .3s var(--spring); }
+  .belt button:hover { background: rgba(255,255,255,.2); transform: translateY(-4px); }
+  .belt button.on { background: #fff; color: var(--deep); }
+  .belt .thumb { width: 62px; height: 62px; border-radius: 50%; background-size: cover; background-position: center; }
+  .belt .lbl { text-align: left; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .belt .lbl small { display: block; font-weight: 500; font-size: 13px; opacity: .7; }
+  .hint { position: absolute; z-index: 6; left: 50%; bottom: 132px; transform: translateX(-50%); font-size: 13px; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+
+  /* Sections */
+  section.block { padding: clamp(80px, 11vw, 150px) clamp(18px, 5vw, 72px); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--deep); transition: color .7s; }
+  h2 { font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 92px); line-height: .98; margin: 14px 0 0; }
+  .lead { max-width: 560px; font-size: 18px; line-height: 1.6; color: #4a4038; margin-top: 18px; }
+
+  #meny { background: var(--bg); color: #fff; transition: background .7s; }
+  #meny .eyebrow, #meny .lead { color: #fff; }
+  #meny .card { color: var(--char); border-color: transparent; }
+  .card:first-child { grid-column: span 2; } /* five cards fill the grid evenly */
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; perspective: 1200px; }
+  .card { position: relative; padding: 26px; border-radius: 26px; background: #fff; border: 1px solid #eadfce; transform-style: preserve-3d; transition: transform .5s var(--ease), box-shadow .4s; cursor: pointer; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: radial-gradient(260px circle at var(--mx, -100px) var(--my, -100px), var(--c), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(380px circle at var(--mx, -100px) var(--my, -100px), color-mix(in srgb, var(--c) 10%, transparent), transparent 70%); pointer-events: none; }
+  .card:hover { box-shadow: 0 30px 60px -30px rgba(40,20,0,.35); }
+  .card .pic { width: 150px; aspect-ratio: 1; border-radius: 50%; background: center / 100% 100% no-repeat; margin: 4px 0 22px auto; box-shadow: 0 24px 40px -18px rgba(0,0,0,.45); transform: translateZ(40px); transition: transform .8s var(--ease); }
+  .card:hover .pic { transform: translateZ(40px) rotate(40deg); }
+  .card h3 { font-family: Anton, sans-serif; font-weight: 400; font-size: 30px; transform: translateZ(25px); }
+  .card p { color: #5c5148; line-height: 1.5; margin-top: 8px; transform: translateZ(15px); }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-weight: 700; transform: translateZ(20px); }
+  .card .foot span:last-child { color: var(--c); }
+  .card .dot { position: absolute; top: 26px; left: 26px; font-family: Anton, sans-serif; font-size: 18px; color: var(--c); }
+
+  .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center; background: var(--char); color: #f6ecdf; }
+  .about .eyebrow { color: color-mix(in srgb, var(--bg) 70%, #fff); }
+  .about .lead { color: #cbbfb0; }
+  .steps { display: grid; gap: 14px; }
+  .step { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; padding: 24px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); transition: background .3s, transform .4s var(--spring); }
+  .step:hover { background: rgba(255,255,255,.09); transform: translateX(8px); }
+  .step b { font-family: Anton, sans-serif; font-weight: 400; font-size: 36px; color: var(--bg); transition: color .7s; }
+  .step h4 { font-size: 19px; }
+  .step p { color: #bcae9e; margin-top: 4px; line-height: 1.5; }
+
+  .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 50px; }
+  .tile { padding: 34px; border-radius: 26px; background: #fff; border: 1px solid #eadfce; }
+  .tile h3 { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: #8a7b6c; }
+  .tile ul { list-style: none; margin-top: 16px; }
+  .tile li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #e2d6c4; font-size: 17px; }
+  .tile li:last-child { border: 0; }
+  .tile.cta { background: var(--bg); color: #fff; border: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; transition: background .7s; }
+  .tile.cta h3 { color: rgba(255,255,255,.8); }
+  .tile.cta p { font-family: Anton, sans-serif; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.05; }
+  .tile.cta small { opacity: .85; font-size: 14px; }
+
+  footer { padding: 40px clamp(18px, 5vw, 72px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 14px; color: #6d6156; border-top: 1px solid #eadfce; }
+  footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .top { position: fixed; z-index: 60; right: 22px; bottom: 22px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--char); color: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); opacity: 0; transform: translateY(20px) scale(.8); transition: opacity .3s, transform .4s var(--spring); pointer-events: none; }
+  .top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .top svg { width: 20px; }
+
+  @media (max-width: 900px) {
+    .nav-links a.lnk { display: none; }
+    .stage { min-height: 760px; }
+    .word { top: 30%; font-size: 30vw; }
+    .plate-wrap { left: 50%; top: 40%; width: min(74vw, 46vh); }
+    .info { left: 20px; right: 20px; width: auto; bottom: 132px; }
+    .info h1 { font-size: 40px; margin: 8px 0 6px; }
+    .info p { font-size: 15px; }
+    .info .row { margin-top: 14px; }
+    .counter, .ctrls { display: none; } /* phones swipe or tap the belt */
+    .demo-bar { font-size: 12px; }
+    .hint { display: none; }
+    .belt { height: 96px; }
+    .belt .thumb { width: 48px; height: 48px; }
+    .menu-grid, .visit, .about { grid-template-columns: 1fr; }
+    .card:first-child { grid-column: auto; }
+  }
+  @media (min-width: 901px) and (max-width: 1150px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Exempelsida av Svara-Direkt</b> · Nami är en påhittad restaurang · Foton från Pexels</div>
+
+<header class="nav" id="nav">
+  <a href="#" class="logo" aria-label="Nami Sushibar, till toppen">NAMI <small>波 SUSHIBAR</small></a>
+  <nav class="nav-links" aria-label="Huvudmeny">
+    <a class="lnk" href="#meny">Meny</a>
+    <a class="lnk" href="#om">Om oss</a>
+    <a class="lnk" href="#hitta">Hitta hit</a>
+    <a class="btn magnetic" href="#hitta">Boka bord <span class="arrow">→</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-roledescription="karusell" aria-label="Våra rätter">
+    <div class="wipe" id="wipe"></div>
+    <div class="grain"></div>
+    <div class="glow"></div>
+
+    <div class="word fill" id="word" aria-hidden="true"></div>
+
+    <div class="plate-wrap" id="plateWrap">
+      <div class="plate" id="plateA"><div class="rim"></div><div class="disc"></div></div>
+      <div class="plate" id="plateB" style="opacity:0"><div class="rim"></div><div class="disc"></div></div>
+    </div>
+    <div class="word line" id="wordLine" aria-hidden="true"></div>
+    <div class="floats" id="floats"></div>
+
+    <div class="counter" aria-hidden="true"><span class="n" id="num">01</span> / 05<span class="jp" id="jp"></span></div>
+
+    <div class="info" id="info" aria-live="polite">
+      <div class="kicker swap" id="kicker">Dagens rätt</div>
+      <h1 class="swap" id="title"></h1>
+      <p class="swap" id="desc"></p>
+      <div class="row swap">
+        <span class="price" id="price"></span>
+        <a class="btn magnetic" href="#meny">Hela menyn <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="ctrls">
+      <button class="round magnetic" id="prev" aria-label="Föregående rätt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round magnetic" id="next" aria-label="Nästa rätt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="belt" aria-label="Välj rätt"><div class="belt-track" id="belt"></div></div>
+  </section>
+
+  <section class="block" id="meny">
+    <div class="reveal">
+      <span class="eyebrow">Menyn</span>
+      <h2>Fem rätter.<br>Gjorda på morgonen.</h2>
+      <p class="lead">Vi håller menyn kort med fem rätter, så att allt hinner bli färskt varje dag. Klicka på en rätt för att se den på fatet.</p>
+    </div>
+    <div class="menu-grid" id="grid"></div>
+  </section>
+
+  <section class="block about" id="om">
+    <div class="reveal">
+      <span class="eyebrow">Om Nami</span>
+      <h2>Liten bar.<br>Stora smaker.</h2>
+      <p class="lead">Nami betyder våg på japanska. Tolv platser vid disken, en kock och fisk som köps samma morgon. Sitt kvar och prata, eller hämta med dig hem.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><div><h4>Fisken kommer kl 07</h4><p>Vi köper bara det vi hinner servera samma dag.</p></div></div>
+      <div class="step reveal"><b>02</b><div><h4>Riset kokas varje timme</h4><p>Lagom ljummet ris gör hela skillnaden i en bit sushi.</p></div></div>
+      <div class="step reveal"><b>03</b><div><h4>Allt går att ta med</h4><p>Beställ i disken så är det klart på tio minuter.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="hitta">
+    <div class="reveal">
+      <span class="eyebrow">Hitta hit</span>
+      <h2>Kom förbi.</h2>
+    </div>
+    <div class="visit">
+      <div class="tile reveal">
+        <h3>Öppettider</h3>
+        <ul>
+          <li><span>Måndag–torsdag</span><span>11–21</span></li>
+          <li><span>Fredag</span><span>11–22</span></li>
+          <li><span>Lördag</span><span>12–22</span></li>
+          <li><span>Söndag</span><span>Stängt</span></li>
+        </ul>
+      </div>
+      <div class="tile cta reveal">
+        <h3>Boka bord</h3>
+        <p>Tolv platser.<br>Boka en i tid.</p>
+        <div>
+          <a class="btn magnetic" href="#hitta" onclick="alert('Det här är en exempelsida, så bokningen är inte kopplad.'); return false;">Boka bord <span class="arrow">→</span></a>
+          <br><br><small>Exempelgatan 1, Stockholm · Adressen är påhittad</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Nami Sushibar, en påhittad restaurang. Exempelsida av Svara-Direkt.</span>
+  <span>Foton: <a href="https://www.pexels.com" rel="noopener">Pexels</a>. Sidan sparar inga cookies.</span>
+</footer>
+
+<a href="#" class="top" id="top" aria-label="Till toppen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<script>
+const img = n => `assets/${n}.webp`;
+
+// bits: ingredients cut out of the same photos, one per spot around the plate
+const dishes = [
+  { word: 'LAX', name: 'Lax-maki', jp: 'サーモン', desc: 'Åtta bitar maki inlindade i lax, med wasabi och inlagd ingefära.', price: '149 kr', bg: '#DB4A22', deep: '#8F2A10', img: 'lax', bits: ['lax-ginger', 'lax-roll', 'lax-wasabi', 'lax-roll', 'lax-ginger'] },
+  { word: 'OMAKASE', name: 'Kockens fat', jp: 'おまかせ', desc: 'Kocken väljer. Ett stort fat med blandad maki och inlagd ingefära.', price: '245 kr', bg: '#2E3A8C', deep: '#151C4F', img: 'omakase', bits: ['omakase-maki', 'lax-ginger', 'omakase-maki', 'omakase-maki', 'omakase-maki'] },
+  { word: 'RAMEN', name: 'Tsukemen', jp: 'つけ麺', desc: 'Kalla nudlar med fläsksida, ägg och sjögräs. Doppas i varm buljong.', price: '165 kr', bg: '#B8690B', deep: '#6B3F04', img: 'ramen', bits: ['ramen-egg', 'ramen-naruto', 'ramen-broth', 'ramen-naruto', 'ramen-egg'] },
+  { word: 'POKE', name: 'Pokébowl', jp: 'ポケ', desc: 'Tonfisk, majs, morot och rödkål på sushiris.', price: '139 kr', bg: '#0F7F78', deep: '#063F3B', img: 'poke', bits: ['poke-cabbage', null, 'poke-cabbage', null, null] },
+  { word: 'MOCHI', name: 'Matcha-mochi', jp: '抹茶', desc: 'Mjuk mochi med matcha. Avsluta med något sött och grönt.', price: '69 kr', bg: '#5D7F34', deep: '#2C4313', img: 'mochi', bits: ['matcha-mochi', 'matcha-mochi', 'matcha-mochi', null, null] },
+];
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), word = $('#word'), info = $('#info'), wipe = $('#wipe'), floats = $('#floats');
+const plates = [$('#plateA'), $('#plateB')];
+let cur = 0, front = 0, busy = false;
+
+// Preload plate images
+dishes.forEach(d => [d.img, ...d.bits].forEach(n => { if (n) new Image().src = img(n); }));
+
+function setPlate(el, d) {
+  el.querySelector('.disc').style.backgroundImage = `url(${img(d.img)})`;
+}
+
+const words = [word, document.querySelector('#wordLine')];
+function setWord(d) {
+  const chars = [...d.word].map((c, i) => `<span class="ch" style="transition-delay:${i * 45}ms">${c}</span>`).join('');
+  words.forEach(w => { w.innerHTML = `<span class="row">${chars}</span>`; w.classList.remove('in', 'out'); });
+  requestAnimationFrame(() => requestAnimationFrame(() => words.forEach(w => w.classList.add('in'))));
+}
+
+const spots = [
+  { x: 36, y: 24, s: 120, r: -12, d: 5.5 },
+  { x: 80, y: 16, s: 96, r: 18, d: 6.5 },
+  { x: 81, y: 42, s: 140, r: -6, d: 7 },
+  { x: 41, y: 74, s: 88, r: 24, d: 5 },
+  { x: 34, y: 50, s: 64, r: -30, d: 6 },
+];
+floats.innerHTML = spots.map(() => '<div class="bit"><i></i></div>').join('');
+const bits = [...floats.children];
+function setFloats(d) {
+  const mobile = innerWidth < 900;
+  bits.forEach((b, i) => {
+    const s = spots[i];
+    b.style.left = (mobile ? [10, 78, 82, 14, 50][i] : s.x) + '%';
+    b.style.top = (mobile ? [16, 12, 52, 56, 64][i] : s.y) + '%';
+    b.style.setProperty('--s', (mobile ? s.s * .6 : s.s) + 'px');
+    b.style.setProperty('--d', s.d + 's');
+    b.style.setProperty('--r', s.r + 'deg');
+    if (d.bits[i]) b.style.setProperty('--img', `url(${img(d.bits[i])})`);
+    b.style.display = !d.bits[i] || (mobile && i > 2) ? 'none' : '';
+  });
+}
+
+function setText(d, i) {
+  $('#title').textContent = d.name;
+  $('#desc').textContent = d.desc;
+  $('#price').textContent = d.price;
+  $('#num').textContent = String(i + 1).padStart(2, '0');
+  $('#jp').textContent = d.jp;
+  $('#kicker').textContent = i === 0 ? 'Dagens rätt' : 'Rätt ' + (i + 1) + ' av ' + dishes.length;
+}
+
+function setColors(d) {
+  document.documentElement.style.setProperty('--bg', d.bg);
+  document.documentElement.style.setProperty('--deep', d.deep);
+  stage.style.background = d.bg;
+}
+
+function markBelt(i) {
+  document.querySelectorAll('.belt button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+}
+
+function go(to, dir) {
+  to = (to + dishes.length) % dishes.length;
+  if (busy || to === cur) return;
+  busy = true;
+  dir = dir || (to > cur ? 1 : -1);
+  const d = dishes[to];
+
+  // Colour wipe grows out from the plate
+  const r = $('#plateWrap').getBoundingClientRect(), s = stage.getBoundingClientRect();
+  wipe.style.setProperty('--wx', ((r.left + r.width / 2 - s.left) / s.width * 100) + '%');
+  wipe.style.setProperty('--wy', ((r.top + r.height / 2 - s.top) / s.height * 100) + '%');
+  wipe.style.background = d.bg;
+  wipe.style.transition = 'none';
+  wipe.style.clipPath = 'circle(0% at var(--wx) var(--wy))';
+  wipe.getBoundingClientRect();
+  wipe.style.transition = 'clip-path 1s cubic-bezier(.7,0,.2,1)';
+  wipe.style.clipPath = 'circle(150% at var(--wx) var(--wy))';
+
+  // Plates: old spins away, new spins in from the other side
+  const out = plates[front], inn = plates[1 - front];
+  setPlate(inn, d);
+  inn.style.transition = 'none';
+  inn.style.opacity = 0;
+  inn.style.transform = `translateX(${dir * 70}vw) rotate(${dir * 160}deg) scale(.7)`;
+  inn.getBoundingClientRect();
+  inn.style.transition = '';
+  out.style.transform = `translateX(${-dir * 70}vw) rotate(${-dir * 160}deg) scale(.7)`;
+  out.style.opacity = 0;
+  inn.style.opacity = 1;
+  inn.style.transform = 'none';
+  front = 1 - front;
+
+  words.forEach(w => w.classList.add('out'));
+  info.classList.add('out');
+  floats.classList.add('hide');
+  markBelt(to);
+
+  setTimeout(() => {
+    setWord(d);
+    setText(d, to);
+    setFloats(d);
+    info.classList.remove('out');
+    floats.classList.remove('hide');
+  }, 480);
+  setTimeout(() => {
+    setColors(d);
+    wipe.style.transition = 'none';
+    wipe.style.clipPath = 'circle(0% at 50% 50%)';
+    cur = to;
+    busy = false;
+  }, 1020);
+}
+
+// Belt: four copies, so wide screens never see the end before it loops
+const beltHTML = dishes.map((d, i) => `<button data-i="${i}"><span class="thumb" style="background-image:url(${img(d.img)})"></span><span class="lbl">${d.name}<small>${d.price}</small></span></button>`).join('');
+$('#belt').innerHTML = beltHTML.repeat(4);
+$('#belt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { go(+b.dataset.i); pause(); } });
+
+// Menu cards
+$('#grid').innerHTML = dishes.map((d, i) => `
+  <article class="card reveal" data-i="${i}" style="--c:${d.bg}; transition-delay:${(i % 3) * 90}ms">
+    <span class="dot">0${i + 1}</span>
+    <div class="pic" style="background-image:url(${img(d.img)})"></div>
+    <h3>${d.name}</h3>
+    <p>${d.desc}</p>
+    <div class="foot"><span>${d.jp}</span><span>${d.price}</span></div>
+  </article>`).join('');
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('.card');
+  if (!c) return;
+  scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => go(+c.dataset.i), 450);
+  pause();
+});
+
+// Hero sits under the sticky nav
+const fitNav = () => { const h = document.querySelector('#nav').offsetHeight; stage.style.marginTop = -h + 'px'; stage.style.paddingTop = h + 'px'; };
+fitNav(); addEventListener('resize', fitNav);
+
+// Start
+// #3 in the address opens dish 3, so a single dish can be linked
+cur = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), dishes.length - 1);
+setPlate(plates[0], dishes[cur]); setWord(dishes[cur]); setText(dishes[cur], cur); setFloats(dishes[cur]); setColors(dishes[cur]); markBelt(cur);
+
+// Controls: buttons, keys, drag/swipe
+$('#next').onclick = () => { go(cur + 1, 1); pause(); };
+$('#prev').onclick = () => { go(cur - 1, -1); pause(); };
+addEventListener('keydown', e => {
+  if (scrollY > innerHeight * .6) return;
+  if (e.key === 'ArrowRight') { go(cur + 1, 1); pause(); }
+  if (e.key === 'ArrowLeft') { go(cur - 1, -1); pause(); }
+});
+let downX = null;
+stage.addEventListener('pointerdown', e => { if (!e.target.closest('button, a')) downX = e.clientX; });
+addEventListener('pointerup', e => {
+  if (downX === null) return;
+  const dx = e.clientX - downX; downX = null;
+  if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); pause(); }
+});
+
+// Autoplay, paused after the visitor takes over or when the hero is off screen
+let timer, resume, visible = true;
+function tick() { clearInterval(timer); timer = setInterval(() => { if (visible && !document.hidden) go(cur + 1, 1); }, 6000); }
+function pause() { clearInterval(timer); clearTimeout(resume); resume = setTimeout(tick, 15000); }
+new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: .4 }).observe(stage);
+tick();
+
+// Plate and loose bits follow the pointer a little
+const wrap = $('#plateWrap');
+stage.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  wrap.style.transform = `translate(calc(-50% + ${x * -24}px), calc(-50% + ${y * -24}px)) rotateX(${y * -8}deg) rotateY(${x * 8}deg)`;
+  bits.forEach((b, i) => { b.style.transform = `translate(${x * (30 + i * 14)}px, ${y * (30 + i * 14)}px)`; });
+});
+stage.addEventListener('pointerleave', () => { wrap.style.transform = ''; bits.forEach(b => b.style.transform = ''); });
+
+// Magnetic buttons
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+  });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+
+// Tilt + spotlight on menu cards
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+    c.style.transform = `rotateY(${(x / r.width - .5) * 10}deg) rotateX(${(.5 - y / r.height) * 10}deg)`;
+  });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+
+// Scroll reveal once
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Nav shrink, light nav below hero, back to top
+const nav = $("#nav"), topBtn = $("#top");
+function onScroll() {
+  nav.classList.toggle('small', scrollY > 30);
+  nav.classList.toggle('light', scrollY > $('#om').offsetTop - 70);
+  topBtn.classList.toggle('show', scrollY > innerHeight);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+addEventListener('resize', () => setFloats(dishes[cur]));
+</script>
+</body>
+</html>
